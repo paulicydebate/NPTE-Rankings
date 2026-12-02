@@ -57,6 +57,11 @@ per tournament, "Data Entry Template" layout: header row 4, data from row
 5. **Merge into `tournamentLogs`**: compute `Points Earned` with the same
    formula `scrapers/sync_ingest.py` uses (`compute_points`/`mround`,
    Decimal-based `ROUND_HALF_UP`), dedup by `(Year, Tournament, Team)`.
+   - **Three-person teams do not accrue NPTE points.** Store one as a group
+     entry (`Debater 1`: `"A/B/C _"`, `Debater 2`: `"A/B/C __"`, `Team`:
+     `"<School> _ __"`, surnames joined by `/`), keep its real win-loss and
+     elim record, and set `Points Earned` to `0`. Nobody on it gets
+     individual or partnership credit.
 6. **Compute `Elim Wins`/`Elim Losses`** — not produced by any ingest
    column directly, has to be derived:
    - Non-advancing team: `0-0`.
