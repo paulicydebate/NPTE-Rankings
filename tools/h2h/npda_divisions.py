@@ -32,6 +32,8 @@ SPEC = {
     'Rice University Classic - 2026': [('Open', 'NPDA')],
     'Steve Hunt - 2026': [('Open', 'Senior Parliamentary Debate')],
     'Crossman - 2026': [('Open', 'Open NPDA'), ('Novice', 'Novice NPDA', 'ftn', 'Crossman Invitational - 2026 (Novice).pdf')],
+    'Sunset Cliffs - 2026': [('Open', 'Senior NPDA'), ('Junior', 'Junior NPDA', 'ftn', 'Sunset Cliffs - 2026 (Junior).pdf'),
+                             ('Novice', 'Novice NPDA', 'ftn', 'Sunset Cliffs - 2026 (Novice).pdf')],
     'Paul Winters - 2026': [('Open', 'Parli Open Division'), ('Junior', 'Parli Junior Division', 'pwjunior', None)],
     'Grossmont Griffin - 2026': [('Open', 'Open NPDA'), ('Junior', 'Junior NPDA', 'ftn', 'Grossmont Griffin - 2026 (Junior).pdf'),
                                  ('Novice', 'Novice NPDA', 'ftn', 'Grossmont Griffin - 2026 (Novice).pdf')],
@@ -406,10 +408,11 @@ def main():
 _FTN_STD = {}
 def standings_for(t, div):
     """{frozenset(last names): prelim wins} from the tab report itself (FTN header 'N Wins'; Tabroom 'WinPm' in Prelim Seeds)."""
-    plat = {'GGO - 2026': 'FTN', 'Crossman - 2026': 'FTN', 'Grossmont Griffin - 2026': 'FTN', 'The Bernacchi - 2026': 'FTN'}
+    plat = {'GGO - 2026': 'FTN', 'Crossman - 2026': 'FTN', 'Grossmont Griffin - 2026': 'FTN', 'The Bernacchi - 2026': 'FTN', 'Sunset Cliffs - 2026': 'FTN'}
     if t in plat:
         fn = {('GGO - 2026', 'Open'): 'GGO26.pdf', ('Crossman - 2026', 'Open'): 'Crossman Invitational - 2026.pdf',
-              ('Grossmont Griffin - 2026', 'Open'): 'Grossmont Griffin - 2026.pdf', ('The Bernacchi - 2026', 'Open'): 'The Bernacchi - 2026.pdf'}.get((t, div))
+              ('Grossmont Griffin - 2026', 'Open'): 'Grossmont Griffin - 2026.pdf', ('The Bernacchi - 2026', 'Open'): 'The Bernacchi - 2026.pdf',
+              ('Sunset Cliffs - 2026', 'Open'): 'Sunset Cliffs - 2026.pdf'}.get((t, div))
         if fn is None:
             fn = [s[3] for s in SPEC[t] if s[0] == div][0]
         _, info = p_ftn.parse(FT + fn)
@@ -509,6 +512,9 @@ STATUS = {   # (tournament, division) -> (status, detail)
     ('Crossman - 2026', 'Open'): ('scraped', 'FTN "Open NPDA"; 28 teams'),
     ('Crossman - 2026', 'Novice'): ('scraped', 'FTN "Novice NPDA" (new PDF); 24 teams'),
     ('Crossman - 2026', 'Junior'): ('not offered', 'FTN results index lists only Novice/Open NPDA (+ IPDA)'),
+    ('Sunset Cliffs - 2026', 'Open'): ('scraped', 'FTN "Senior NPDA"; 22 teams'),
+    ('Sunset Cliffs - 2026', 'Junior'): ('scraped', 'FTN "Junior NPDA" (archived in main as Sunset Cliffs - 2026 (Junior).pdf); 13 teams'),
+    ('Sunset Cliffs - 2026', 'Novice'): ('scraped', 'FTN "Novice NPDA" (archived in main as Sunset Cliffs - 2026 (Novice).pdf); 17 teams'),
     ('Paul Winters - 2026', 'Open'): ('scraped', 'SpeechWire "Parli Open Division" (OCR; existing rows unchanged)'),
     ('Paul Winters - 2026', 'Junior'): ('scraped', 'SpeechWire "Parli Junior Division" from the full packet; read by eye from the page images (see low-confidence)'),
     ('Paul Winters - 2026', 'Novice'): ('not offered', 'full results packet (75 pp.) has no Novice parli division (only Novice IPDA and IEs)'),

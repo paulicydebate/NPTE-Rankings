@@ -12,6 +12,7 @@ Files: `matchups.csv` (one row per debate incl. BYE / WALKOVER rows), `divisions
 | Rice University Classic - 2026 | scraped (23 teams, 5 prelims, champion Travis Johnson & Lawrence Jin) | not offered | not offered |
 | Steve Hunt - 2026 | scraped (26 teams, 5 prelims, champion Rohan Gupta & Molly Wladis) | not offered | not offered |
 | Crossman - 2026 | scraped (28 teams, 5 prelims, champion Gio Galli & Jocelyn Avila) | not offered | scraped (24 teams, 5 prelims, champion Clarke Harris & Kevin Huang) |
+| Sunset Cliffs - 2026 | scraped (22 teams, 4 prelims, champion Aria Kumar & Jessie Weiser) | scraped (13 teams, 4 prelims, champion Lexi simmons & Hope Lomelino) | scraped (17 teams, 4 prelims, champion Gavin Claprood & Jackson Evans) |
 | Paul Winters - 2026 | scraped (28 teams, 5 prelims, champion Elisandra Moulitsas-Batista & Hannah Schroers) | scraped (19 teams, 5 prelims, champion Jonathan Cook & Carson Voss) | not offered |
 | Grossmont Griffin - 2026 | scraped (18 teams, 4 prelims, no single champion) | scraped (15 teams, 4 prelims, no single champion) | scraped (24 teams, 4 prelims, no single champion) |
 | The Bernacchi - 2026 | scraped (14 teams, 4 prelims, champion Elisandra Moulitsas-Batista & Hannah Schroers) | not offered | partial (10 teams, 4 prelims, no single champion) |
@@ -49,6 +50,12 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
 - **Novice**: scraped. FTN "Novice NPDA" (new PDF); 24 teams.
 - Excluded (not parli): Novice and Open IPDA (not NPDA parli).
 
+### Sunset Cliffs - 2026
+
+- **Open**: scraped. FTN "Senior NPDA"; 22 teams.
+- **Junior**: scraped. FTN "Junior NPDA" (archived in main as Sunset Cliffs - 2026 (Junior).pdf); 13 teams.
+- **Novice**: scraped. FTN "Novice NPDA" (archived in main as Sunset Cliffs - 2026 (Novice).pdf); 17 teams.
+
 ### Paul Winters - 2026
 
 - **Open**: scraped. SpeechWire "Parli Open Division" (OCR; existing rows unchanged).
@@ -82,13 +89,16 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
 
 ## Checks
 
-- **Open unchanged**: 561 Open rows in `matchups.csv` vs 561 2026-27 rows in `tools/h2h/matchups.csv`; all 17 original columns identical (same winners, statuses, notes, sources): **True**. One deliberate exception: `round_order` of the 6 Griffin Open 'Bronze' rows is 104 here (was 109, i.e. after the Final); the Bronze round is played before the Gold round. Row order inside Griffin differs for the same reason.
+- **Open unchanged**: 612 Open rows in `matchups.csv` vs 612 2026-27 rows in `tools/h2h/matchups.csv`; all 17 original columns identical (same winners, statuses, notes, sources): **True**. One deliberate exception: `round_order` of the 6 Griffin Open 'Bronze' rows is 104 here (was 109, i.e. after the Final); the Bronze round is played before the Gold round. Row order inside Griffin differs for the same reason.
 - **Prelim W-L vs the source's own standings** (byes count as wins; W&W counts as a win for both):
   - GGO - 2026 / Open: 18 teams in rows vs 18 in standings (FTN tab report "N Wins" header): all match
   - GGO - 2026 / Novice: 11 teams in rows vs 11 in standings (FTN tab report "N Wins" header): all match
   - Rice University Classic - 2026 / Open: 23 teams in rows vs 23 in standings (Tabroom "Prelim Seeds" WinPm): all match
   - Crossman - 2026 / Open: 28 teams in rows vs 28 in standings (FTN tab report "N Wins" header): all match
   - Crossman - 2026 / Novice: 24 teams in rows vs 24 in standings (FTN tab report "N Wins" header): all match
+  - Sunset Cliffs - 2026 / Open: 22 teams in rows vs 22 in standings (FTN tab report "N Wins" header): MISMATCH ('Samantha Baldus & Trisha Sharma', "no standings row for ['baldus', 'sharma']"); ('(source team not in rows)', ['bush', 'sharma'])
+  - Sunset Cliffs - 2026 / Junior: 13 teams in rows vs 13 in standings (FTN tab report "N Wins" header): all match
+  - Sunset Cliffs - 2026 / Novice: 17 teams in rows vs 17 in standings (FTN tab report "N Wins" header): all match
   - Paul Winters - 2026 / Junior: 19 teams in rows vs 19 in standings (SpeechWire grid "Totals" column (read from page image)): all match
   - Grossmont Griffin - 2026 / Open: 18 teams in rows vs 18 in standings (FTN tab report "N Wins" header): all match
   - Grossmont Griffin - 2026 / Junior: 15 teams in rows vs 15 in standings (FTN tab report "N Wins" header): all match
@@ -105,6 +115,9 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
   - Steve Hunt - 2026 / Open: Final > Semis > Quarters > Octos: champion **Rohan Gupta & Molly Wladis**, finalist Cedar Tatarek & Anissa Cherif. Tree consistent.
   - Crossman - 2026 / Open: Final > Semis > Quarters > Octos: champion **Gio Galli & Jocelyn Avila**, finalist Benjamin Brogger & Carson Paul. Tree consistent.
   - Crossman - 2026 / Novice: Final > Semis > Quarters > Octos: champion **Clarke Harris & Kevin Huang**, finalist Sarah Hernandez & Sofia Bouhouch. Tree consistent.
+  - Sunset Cliffs - 2026 / Open: Final > Semis > Quarters: champion **Aria Kumar & Jessie Weiser**, finalist Lewis Le & Jaden Yoon & Eliz Karabulut. Tree consistent.
+  - Sunset Cliffs - 2026 / Junior: Final > Semis > Quarters: champion **Lexi simmons & Hope Lomelino**, finalist Malana Moore & Elizabeth Vestnys. Tree consistent.
+  - Sunset Cliffs - 2026 / Novice: Final > Semis > Quarters: champion **Gavin Claprood & Jackson Evans**, finalist Clarisa Mutia & Brooke Warren. Tree consistent.
   - Paul Winters - 2026 / Open: Final > Semis > Quarters > Octos: champion **Elisandra Moulitsas-Batista & Hannah Schroers**, finalist Benjamin Brogger & Carson Paul. Tree consistent.
   - Paul Winters - 2026 / Junior: Final > Semis > Quarters: champion **Jonathan Cook & Carson Voss**, finalist Luna Buckman & Isobel Starkey. Tree consistent.
   - Grossmont Griffin - 2026 / Open: Final > Bronze: FESTIVAL: Bronze round then 3 parallel Gold ("Final") debates, so no single champion; Gold winners: Sam Rothstein & Alex Sur; Roman Galardi & Jaden Nakamura; Katie Daniher & Ethan Lee
@@ -139,10 +152,6 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
 
 ### Fuzzy / uncertain team matches to the site (Open, 2026-27)
 
-- Crossman - 2026: Noah Nikolai & Finley Arreola- Chavez -> site Noah Nikolai & Finley Arreola-Chavez ("Finley Arreola- Chavez" matched to site name "Finley Arreola-Chavez" (similarity 1.6))
-- GGO - 2026: Maryam Mohammedi & John Fernandez- Malone -> site Maryam Mohammedi & John Fernandez-Malone ("John Fernandez- Malone" matched to site name "John Fernandez-Malone" (similarity 1.6))
-- Paul Winters - 2026: Christina Sun & Tan Kusmiantoro -> site Ian Kusmiantoro & Christina Sun ("Tan Kusmiantoro" matched to site name "Ian Kusmiantoro" (similarity 1.4))
-- Steve Hunt - 2026: Parliamentary SY -> site Daniel Siu & Jonathan Daoyan Yu (team block missing in source; matched by school + code initials)
 
 ## Likely duplicate names to review (not aliased)
 
@@ -152,6 +161,7 @@ New Junior/Novice names compared (difflib, as in CLAUDE.md) with every name alre
 |---|---|---|---|
 | Acacia Lujan | The Bernacchi - 2026 (Novice) | Acacia Lujon | existing data (4 debates/rows) |
 | Alejandro Silva Lopez | Crossman - 2026 (Novice) | Alicia Lopez | Crossman - 2026 (Novice) |
+| Anthony Nguyen | Sunset Cliffs - 2026 (Junior) | Angelina Nguyen | existing data (10 debates/rows) |
 | JJ Somsuk | Paul Winters - 2026 (Junior) | Jj Somsuk | existing data (12 debates/rows) |
 | Jorge Gonzalez | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice) | Jose Gonzalez | existing data (16 debates/rows) |
 | Max Smith | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice) | Madeline Smith | existing data (1 debates/rows) |

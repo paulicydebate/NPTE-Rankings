@@ -5,6 +5,8 @@ Everything below was checked against the actual files on branch `npda-2026-27-di
 (files live in `npda/2026-2027/`; the generator is `tools/h2h/npda_divisions.py`). Data pulled/printed on 2026-12-01.
 `coverage.md` in this folder has the longer per-tournament write-up and the full check log; this file is the guide to using the data.
 
+> **Update 2026-12-02:** Sunset Cliffs - 2026 (Oct 23-25, FTN) was added in all three divisions: Open ("Senior NPDA", 22 teams), Junior (13 teams) and Novice (17 teams), 4 prelims each. Prelim W-L matches the FTN "N Wins" headers for every team; the Open check's single mismatch is Samantha Bush = Samantha Baldus, an alias Paul confirmed. `matchups.csv` now has 968 rows and `divisions.csv` 18. Counts quoted below describe the original 9-tournament run; `coverage.md` is current. Sunset Cliffs Open's finalist is a three-person team (Lewis Le, Jaden Yoon, Eliz Karabulut).
+
 ## 1. Goal and scope
 
 - **Purpose:** round-by-round results for **every NPDA parli division** (Open, Junior, Novice) at the 9 tournaments of the 2026-27 season so far, so a sweepstakes calculator can score Novice, Junior and Open separately and roll them into an overall award.
