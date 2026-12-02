@@ -1,0 +1,96 @@
+team_code,school,debaters,totals_on_sheet,round,result,opponent_code,side,judge
+BERK NFEZ,Parliamentary Debate at Berkeley,Rowan Estlin & Ethan Zheng,3-2,1,W,DVC MGJH,AFF,Hannah Nelson
+BERK NFEZ,Parliamentary Debate at Berkeley,Rowan Estlin & Ethan Zheng,3-2,2,W,ORE AICW,Neg,Jackie Blair
+BERK NFEZ,Parliamentary Debate at Berkeley,Rowan Estlin & Ethan Zheng,3-2,3,L,DVC LBIS,Neg,Isabel Mathy
+BERK NFEZ,Parliamentary Debate at Berkeley,Rowan Estlin & Ethan Zheng,3-2,4,L,DVC IFBC,AFF,Sarah Campi
+BERK NFEZ,Parliamentary Debate at Berkeley,Rowan Estlin & Ethan Zheng,3-2,5,W,ORE JSJM,Neg,Kyle Sanderfer
+CLOV JSGG,Clovis Community College,Jeel Soni & Gaven Gill,1-4,1,L,SJD JCKL,Neg,Kevin Ozomaro
+CLOV JSGG,Clovis Community College,Jeel Soni & Gaven Gill,1-4,2,L,ORE JSJM,AFF,Hannah Nelson
+CLOV JSGG,Clovis Community College,Jeel Soni & Gaven Gill,1-4,3,L,CONC DCLM,Neg,Axel Amador
+CLOV JSGG,Clovis Community College,Jeel Soni & Gaven Gill,1-4,4,L,SMC ZRKN,AFF,Nathan Estrick
+CLOV JSGG,Clovis Community College,Jeel Soni & Gaven Gill,1-4,5,W,BYE,,
+CLOV SCAA,Clovis Community College,Sophia Chevy & AnnElyse Alvarez,2-3,1,W,DVC BMTN,AFF,Seth Paap
+CLOV SCAA,Clovis Community College,Sophia Chevy & AnnElyse Alvarez,2-3,2,L,SMC ZRKN,Neg,Nikki Stancik
+CLOV SCAA,Clovis Community College,Sophia Chevy & AnnElyse Alvarez,2-3,3,L,DVC MGJH,Neg,Bethany Davis
+CLOV SCAA,Clovis Community College,Sophia Chevy & AnnElyse Alvarez,2-3,4,L,ORE JSJM,AFF,Brenna Seiersen
+CLOV SCAA,Clovis Community College,Sophia Chevy & AnnElyse Alvarez,2-3,5,W,CONC DCLM,Neg,Adrian Lossada
+CONC CVJC,Concordia University Irvine,Jonathan Cook & Carson Voss,4-1,1,W,DVC SPMJ,Neg,Isabel Mathy
+CONC CVJC,Concordia University Irvine,Jonathan Cook & Carson Voss,4-1,2,W,DVC LBIS,AFF,Alex Li
+CONC CVJC,Concordia University Irvine,Jonathan Cook & Carson Voss,4-1,3,W,UTT EEEP,Neg,Adrian Lossada
+CONC CVJC,Concordia University Irvine,Jonathan Cook & Carson Voss,4-1,4,L,ORE SOJM,AFF,Tierra Smithson
+CONC CVJC,Concordia University Irvine,Jonathan Cook & Carson Voss,4-1,5,W,DVC IFBC,Neg,Eli Tolentino
+CONC DCLM,Concordia University Irvine,Lindsay Miller & Derek Cevallos,2-3,1,L,ORE AICW,AFF,Eli Tolentino
+CONC DCLM,Concordia University Irvine,Lindsay Miller & Derek Cevallos,2-3,2,L,ORE ODJL,Neg,Sarah Campi
+CONC DCLM,Concordia University Irvine,Lindsay Miller & Derek Cevallos,2-3,3,W,CLOV JSGG,AFF,Axel Amador
+CONC DCLM,Concordia University Irvine,Lindsay Miller & Derek Cevallos,2-3,4,W,UOP VTTS,Neg,Sean Thai
+CONC DCLM,Concordia University Irvine,Lindsay Miller & Derek Cevallos,2-3,5,L,CLOV SCAA,AFF,Adrian Lossada
+DVC BMTN,Diablo Valley College,Bella Madge & Tommy Nguyen,1-4,1,L,CLOV SCAA,Neg,Seth Paap
+DVC BMTN,Diablo Valley College,Bella Madge & Tommy Nguyen,1-4,2,L,UTT EEEP,AFF,Holden Carrillo
+DVC BMTN,Diablo Valley College,Bella Madge & Tommy Nguyen,1-4,3,W,BYE,,
+DVC BMTN,Diablo Valley College,Bella Madge & Tommy Nguyen,1-4,4,L,SMC RRVG,Neg,Nikki Stancik
+DVC BMTN,Diablo Valley College,Bella Madge & Tommy Nguyen,1-4,5,L,UOP VTTS,AFF,Isabel Mathy
+DVC IFBC,Diablo Valley College,Ian Flores & Brendon Cortes,3-2,1,W,ORE JSJM,Neg,Alan Fishman
+DVC IFBC,Diablo Valley College,Ian Flores & Brendon Cortes,3-2,2,W,SJD JCKL,AFF,Gabriel Graville
+DVC IFBC,Diablo Valley College,Ian Flores & Brendon Cortes,3-2,3,L,ORE SOJM,AFF,Manna Trevino
+DVC IFBC,Diablo Valley College,Ian Flores & Brendon Cortes,3-2,4,W,BERK NFEZ,Neg,Sarah Campi
+DVC IFBC,Diablo Valley College,Ian Flores & Brendon Cortes,3-2,5,L,CONC CVJC,AFF,Eli Tolentino
+DVC LBIS,Diablo Valley College,Luna Buckman & Isobel Starkey,3-2,1,W,SMC ZRKN,AFF,Angelica Guzman
+DVC LBIS,Diablo Valley College,Luna Buckman & Isobel Starkey,3-2,2,L,CONC CVJC,Neg,Alex Li
+DVC LBIS,Diablo Valley College,Luna Buckman & Isobel Starkey,3-2,3,W,BERK NFEZ,AFF,Isabel Mathy
+DVC LBIS,Diablo Valley College,Luna Buckman & Isobel Starkey,3-2,4,W,UTT EEEP,Neg,Eli Tolentino
+DVC LBIS,Diablo Valley College,Luna Buckman & Isobel Starkey,3-2,5,L,ORE ODJL,AFF,Seth Paap
+DVC MGJH,Diablo Valley College,Mateo Galarce & Jake Hammer,3-2,1,L,BERK NFEZ,Neg,Hannah Nelson
+DVC MGJH,Diablo Valley College,Mateo Galarce & Jake Hammer,3-2,2,W,SMC RRVG,AFF,Manveer Singh
+DVC MGJH,Diablo Valley College,Mateo Galarce & Jake Hammer,3-2,3,W,CLOV SCAA,AFF,Bethany Davis
+DVC MGJH,Diablo Valley College,Mateo Galarce & Jake Hammer,3-2,4,W,ORE AICW,AFF,Isabel Mathy
+DVC MGJH,Diablo Valley College,Mateo Galarce & Jake Hammer,3-2,5,L,ORE SOJM,Neg,Angelica Guzman
+DVC SPMJ,Diablo Valley College,Suren Paterson & Mariska Jedzinak-Webb,2-3,1,L,CONC CVJC,AFF,Isabel Mathy
+DVC SPMJ,Diablo Valley College,Suren Paterson & Mariska Jedzinak-Webb,2-3,2,L,UOP VTTS,Neg,Nathan Estrick
+DVC SPMJ,Diablo Valley College,Suren Paterson & Mariska Jedzinak-Webb,2-3,3,L,SMC RRVG,AFF,Alex Li
+DVC SPMJ,Diablo Valley College,Suren Paterson & Mariska Jedzinak-Webb,2-3,4,W,BYE,,
+DVC SPMJ,Diablo Valley College,Suren Paterson & Mariska Jedzinak-Webb,2-3,5,W,SMC ZRKN,Neg,Jason Sabbadini
+ORE AICW,Oregon Debate,Alexander Irigoyen & Cassidy Wells,2-3,1,W,CONC DCLM,Neg,Eli Tolentino
+ORE AICW,Oregon Debate,Alexander Irigoyen & Cassidy Wells,2-3,2,L,BERK NFEZ,AFF,Jackie Blair
+ORE AICW,Oregon Debate,Alexander Irigoyen & Cassidy Wells,2-3,3,W,SMC ZRKN,AFF,Kyle Sanderfer
+ORE AICW,Oregon Debate,Alexander Irigoyen & Cassidy Wells,2-3,4,L,DVC MGJH,Neg,Isabel Mathy
+ORE AICW,Oregon Debate,Alexander Irigoyen & Cassidy Wells,2-3,5,L,SMC RRVG,AFF,Manna Trevino
+ORE JSJM,Oregon Debate,JJ Somsuk & Jono Magnuson,2-3,1,L,DVC IFBC,AFF,Alan Fishman
+ORE JSJM,Oregon Debate,JJ Somsuk & Jono Magnuson,2-3,2,W,CLOV JSGG,Neg,Hannah Nelson
+ORE JSJM,Oregon Debate,JJ Somsuk & Jono Magnuson,2-3,3,L,SJD JCKL,Neg,Nathan Estrick
+ORE JSJM,Oregon Debate,JJ Somsuk & Jono Magnuson,2-3,4,W,CLOV SCAA,Neg,Brenna Seiersen
+ORE JSJM,Oregon Debate,JJ Somsuk & Jono Magnuson,2-3,5,L,BERK NFEZ,AFF,Kyle Sanderfer
+ORE ODJL,Oregon Debate,Owen Dye & Joey Leatham,5-0,1,W,SMC RRVG,Neg,Holden Carrillo
+ORE ODJL,Oregon Debate,Owen Dye & Joey Leatham,5-0,2,W,CONC DCLM,AFF,Sarah Campi
+ORE ODJL,Oregon Debate,Owen Dye & Joey Leatham,5-0,3,W,UOP VTTS,Neg,Eli Tolentino
+ORE ODJL,Oregon Debate,Owen Dye & Joey Leatham,5-0,4,W,SJD JCKL,AFF,Manna Trevino
+ORE ODJL,Oregon Debate,Owen Dye & Joey Leatham,5-0,5,W,DVC LBIS,Neg,Seth Paap
+ORE SOJM,Oregon Debate,Sebastian Oliver & Jaycee Marquez,5-0,1,W,UOP VTTS,AFF,Brenna Seiersen
+ORE SOJM,Oregon Debate,Sebastian Oliver & Jaycee Marquez,5-0,2,W,BYE,,
+ORE SOJM,Oregon Debate,Sebastian Oliver & Jaycee Marquez,5-0,3,W,DVC IFBC,Neg,Manna Trevino
+ORE SOJM,Oregon Debate,Sebastian Oliver & Jaycee Marquez,5-0,4,W,CONC CVJC,Neg,Tierra Smithson
+ORE SOJM,Oregon Debate,Sebastian Oliver & Jaycee Marquez,5-0,5,W,DVC MGJH,AFF,Angelica Guzman
+SJD JCKL,San Joaquin Delta,J.J. Cabang & Kai Laufiso,2-3,1,W,CLOV JSGG,AFF,Kevin Ozomaro
+SJD JCKL,San Joaquin Delta,J.J. Cabang & Kai Laufiso,2-3,2,L,DVC IFBC,Neg,Gabriel Graville
+SJD JCKL,San Joaquin Delta,J.J. Cabang & Kai Laufiso,2-3,3,W,ORE JSJM,AFF,Nathan Estrick
+SJD JCKL,San Joaquin Delta,J.J. Cabang & Kai Laufiso,2-3,4,L,ORE ODJL,Neg,Manna Trevino
+SJD JCKL,San Joaquin Delta,J.J. Cabang & Kai Laufiso,2-3,5,L,UTT EEEP,AFF,Kyle Schmitt
+SMC RRVG,Saint Mary's College,Rosie Romero & Victoria Jimenez Gomez,3-2,1,L,ORE ODJL,AFF,Holden Carrillo
+SMC RRVG,Saint Mary's College,Rosie Romero & Victoria Jimenez Gomez,3-2,2,L,DVC MGJH,Neg,Manveer Singh
+SMC RRVG,Saint Mary's College,Rosie Romero & Victoria Jimenez Gomez,3-2,3,W,DVC SPMJ,Neg,Alex Li
+SMC RRVG,Saint Mary's College,Rosie Romero & Victoria Jimenez Gomez,3-2,4,W,DVC BMTN,AFF,Nikki Stancik
+SMC RRVG,Saint Mary's College,Rosie Romero & Victoria Jimenez Gomez,3-2,5,W,ORE AICW,Neg,Manna Trevino
+SMC ZRKN,Saint Mary's College,Ella Anderson & Zoe Randolph,2-3,1,L,DVC LBIS,Neg,Angelica Guzman
+SMC ZRKN,Saint Mary's College,Ella Anderson & Zoe Randolph,2-3,2,W,CLOV SCAA,AFF,Nikki Stancik
+SMC ZRKN,Saint Mary's College,Ella Anderson & Zoe Randolph,2-3,3,L,ORE AICW,Neg,Kyle Sanderfer
+SMC ZRKN,Saint Mary's College,Ella Anderson & Zoe Randolph,2-3,4,W,CLOV JSGG,Neg,Nathan Estrick
+SMC ZRKN,Saint Mary's College,Ella Anderson & Zoe Randolph,2-3,5,L,DVC SPMJ,AFF,Jason Sabbadini
+UOP VTTS,University of the Pacific,Ves Turk & Toya Sadler,2-3,1,L,ORE SOJM,Neg,Brenna Seiersen
+UOP VTTS,University of the Pacific,Ves Turk & Toya Sadler,2-3,2,W,DVC SPMJ,AFF,Nathan Estrick
+UOP VTTS,University of the Pacific,Ves Turk & Toya Sadler,2-3,3,L,ORE ODJL,AFF,Eli Tolentino
+UOP VTTS,University of the Pacific,Ves Turk & Toya Sadler,2-3,4,L,CONC DCLM,AFF,Sean Thai
+UOP VTTS,University of the Pacific,Ves Turk & Toya Sadler,2-3,5,W,DVC BMTN,Neg,Isabel Mathy
+UTT EEEP,University of Texas - Tyler,Esme Perez,3-2,1,W,BYE,,
+UTT EEEP,University of Texas - Tyler,Esme Perez,3-2,2,W,DVC BMTN,Neg,Holden Carrillo
+UTT EEEP,University of Texas - Tyler,Esme Perez,3-2,3,L,CONC CVJC,AFF,Adrian Lossada
+UTT EEEP,University of Texas - Tyler,Esme Perez,3-2,4,L,DVC LBIS,AFF,Eli Tolentino
+UTT EEEP,University of Texas - Tyler,Esme Perez,3-2,5,W,SJD JCKL,Neg,Kyle Schmitt
