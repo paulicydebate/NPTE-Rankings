@@ -92,6 +92,13 @@ anything from an untrusted download.
   Ward"` doesn't eat the real last name after it), then falls back to
   stripping an unclosed `(` to end of string (a tournament's own
   data-entry error, e.g. `"Valerie Mulure (pronounced moo-loo-ray"`).
+- **`ftn_print.js`** — prints live FTN result-sheet pages to PDF with headless
+  Chromium (usage in the file header). Needs `forensicstournament.net`
+  reachable (it is on the Default environment's allowed hosts) and a local
+  npm copy of Bootstrap: the page's CDN is blocked in-sandbox, and without
+  Bootstrap the tables print borderless and pdfplumber finds nothing.
+  Non-Open divisions are saved as `<Tournament> (Junior).pdf` /
+  `(Novice).pdf` in `source_pdfs/FTN/` and stay out of `tournamentLogs`.
 - **`speechwire_scraper.py`** — two input formats:
   - Older/combined: one PDF with a standings table (OCR'd via Tesseract,
     SpeechWire obfuscates its font) plus a bracket-tree page.
