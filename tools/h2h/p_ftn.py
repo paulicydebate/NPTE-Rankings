@@ -54,7 +54,9 @@ def parse(path):
                     side = _n(row[1]).lower()
                     if side not in ('aff', 'neg', 'gov', 'opp') or cur is None:
                         continue
-                    rows.append((cur, c0, 'Aff' if side in ('aff', 'gov') else 'Neg', _n(row[2]), _n(row[3]), _n(row[4])))
+                    # "9- 0" for both speakers is FTN's forfeit marker (team did not debate; 0 points), e.g. PSCFA Fall Champs 2026
+                    fx = len(row) >= 7 and all(re.match(r'^9\s*-\s*0$', _n(c)) for c in row[5:7])
+                    rows.append((cur, c0, 'Aff' if side in ('aff', 'gov') else 'Neg', _n(row[2]), _n(row[3]), _n(row[4]), fx))
     # resolve opponents
     allk = list(teams)
 
@@ -84,7 +86,7 @@ def parse(path):
     issues = []
     used = set()
     for r in rows:
-        tk, lbl, side, opp, judge, dec = r
+        tk, lbl, side, opp, judge, dec, fx = r
         if (tk, lbl) in used:
             continue
         is_prelim = lbl.lower().startswith('rd')
@@ -135,6 +137,9 @@ def parse(path):
                 issues.append(f'{lbl}: both {teams[tk]["code"]} and {teams[ok]["code"]} show {dl[:1]}')
                 rec['conflict'] = True
         rec.update(a=teams[tk], b=teams[ok], side_a=side, winner='a' if won else 'b', ballots=ball)
+        if fx or any(rr[6] for rr in other):
+            rec['status'] = 'FORFEIT'
+            rec['note'] = 'forfeit: the result sheet shows "9- 0" (no speaker points) for the losing team, so no debate took place'
         if not dl[:1] in 'WL' or not dl or rec.get('conflict'):
             rec['winner'] = None
             rec['note'] = 'both result sheets show the same decision' if rec.get('conflict') else 'decision not shown (' + dec + ')'

@@ -269,6 +269,11 @@ def do_ftn(t):
     R = Resolver(t)
     st = Counter()
     sums, byes = Counter(), Counter()
+    # "9- 0" for both speakers = FTN forfeit marker: no debate took place, so neither team's row gives a judge decision
+    forfeit = set()
+    for r in rows:
+        if r['raw'] and all(re.match(r'^9\s*-\s*0$', c or '') for c in r['raw'][:2]):
+            forfeit |= {(r['tk'], r['round']), (x_ftn._key(r['opp']), r['round'])}
     for r in rows:
         team = teams[r['tk']]
         res = R(team)
@@ -305,6 +310,8 @@ def do_ftn(t):
         elif r['dec'] not in ('W', 'L'):
             val(t, 'non-standard decision', f'decision "{r["dec"]}"', round=rnd, debater=' & '.join(res['map'].values()),
                 judge=r['judge_cell'], points='/'.join(str(p) for p in r['pts']), action='points kept, no win/loss')
+        elif (r['tk'], r['round']) in forfeit:
+            pass
         elif r['side'] == 'Aff' and jk:
             D.append({'t': t, 'round': rnd, 'judge': jk, 'aff_won': r['dec'] == 'W', 'elim': 0})
         names = team['names']

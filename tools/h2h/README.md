@@ -20,16 +20,16 @@ The site's Head-to-Head page (`/h2h.html`) reads `data/h2h.json` written by this
 
 ## Totals
 
-4738 debates/meetings (byes excluded); 4681 count as debates. Status counts over all rows: CONFIRMED 4643, BYE 450, WALKOVER 45, INFERRED 38, DOUBLE_WIN 4, UNKNOWN 4, FORFEIT 4.
+4823 debates/meetings (byes excluded); 4738 count as debates. Status counts over all rows: CONFIRMED 4700, BYE 456, WALKOVER 46, INFERRED 38, FORFEIT 31, DOUBLE_WIN 4, UNKNOWN 4.
 
 | season | debates | counted as debates |
 |---|---|---|
-| 2021-2022 | 663 | 657 |
+| 2021-2022 | 663 | 653 |
 | 2022-2023 | 551 | 544 |
-| 2023-2024 | 745 | 733 |
+| 2023-2024 | 745 | 731 |
 | 2024-2025 | 1062 | 1049 |
-| 2025-2026 | 1080 | 1067 |
-| 2026-2027 | 637 | 631 |
+| 2025-2026 | 1080 | 1065 |
+| 2026-2027 | 722 | 696 |
 
 ## Rules applied
 
@@ -144,10 +144,11 @@ The site's Head-to-Head page (`/h2h.html`) reads `data/h2h.json` written by this
 | 2026-2027 | I70 Lane - 2026 | Tabroom | 55/57 | 11/11 | 0 | 0 | 1 | 23/23 |  |
 | 2026-2027 | I70 Hunsaker - 2026 | Tabroom | 40/40 | 7/7 | 0 | 0 | 1 | 16/16 |  |
 | 2026-2027 | NPDA Fall Champs - 2026 | FTN | 50/52 | 9/9 | 0 | 0 | 0 | 21/21 |  |
+| 2026-2027 | PSCFA Fall Champs - 2026 | FTN | 72/64 | 13/13 | 0 | 0 | 1 | 32/32 |  |
 
 ## Mismatches against the site (validation.csv)
 
-1641 of 1746 site team-records match the parsed W-L exactly (byes counted the way the site counts them), 104 differ, 1 site teams are not found in the source.
+1673 of 1778 site team-records match the parsed W-L exactly (byes counted the way the site counts them), 104 differ, 1 site teams are not found in the source.
 
 The main patterns (details per team in validation.csv):
 - **Site error, prelim losses stored as 4 - wins** in 9 FTN tournaments. This is confirmed against the official sheets (see above).
