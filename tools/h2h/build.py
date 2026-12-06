@@ -929,5 +929,7 @@ if __name__ == '__main__':
     rows, cov, val = write_outputs(debs, coverage, notes, parse_issues, bc)
     import readme
     readme.main()
+    import sides   # data/sides.json: Aff/Neg split into prelims and elims for the rankings page, from the matchups just written
+    sides.main()
     st = Counter(r['status'] for r in rows)
     print('debate rows:', len(rows), dict(st))

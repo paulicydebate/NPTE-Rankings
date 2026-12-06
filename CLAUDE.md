@@ -152,6 +152,14 @@ just the new tournament's rows from `tournamentLogs`.
 `h2h.html` + `assets/h2h.js`/`assets/h2h.css` read `data/h2h.json` (matchups only),
 built by `tools/h2h/build.py` (see `tools/h2h/README.md`). There is no ELO feature.
 
+The rankings page's side win rates (front-page line and the "Win rate by
+side" table in every profile: Overall / Prelims / Elims) read
+`data/sides.json`, written by `tools/h2h/sides.py` at the end of every
+`build.py` run, so rebuild head-to-head after each ingest. Counted from the
+matchups, not the `Aff Wins`/`Neg Wins`... columns in `tournamentLogs`
+(those mix prelim-only and prelim+elim definitions across sources); rows
+missing from the file fall back to those columns for Overall only.
+
 ## Private speaker-points page
 
 `speaks.html` + `assets/speaks.js`/`assets/speaks.css` decrypt `data/speaks.enc.json` in the browser

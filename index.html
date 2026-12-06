@@ -88,6 +88,7 @@
                 <li>A team that breaks earns a prelim base of 2 &times; prelim win % + 0.25 per prelim win &minus; 0.25 per prelim loss (rounded to 0.05), plus 2 for breaking, plus partial first-elim-round credit (0&ndash;1) if that round was not a full bracket, plus a bonus for each full elim round won: 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.2 for the 1st through 7th win. The total is rounded to the nearest 0.05.</li>
                 <li><strong>Season ranking:</strong> the sum of a team's best 4 tournament results that season. Every ingested tournament counts equally (no weighting by field size), and ties are not broken.</li>
                 <li><strong>Teams</strong> are the same two debaters (in either order) at the same school in a season. <strong>School totals</strong> add up every team's best-4 total.</li>
+                <li><strong>Side win rates</strong> (front page and every profile) come from the round-by-round head-to-head data: Overall, Prelims and Elims each count only debates actually held with known sides, so byes, walkovers and forfeits are left out.</li>
                 <li><strong>Titles</strong> count tournaments won (elim wins with no elim loss, so a closeout credits both finalists) plus NPTE/NPDA national championships.</li>
             </ul>
             <p class="mt-2">Try the 🧮 Points Calculator to score any record.</p>
@@ -115,48 +116,32 @@
             <h2 id="modalTitle" class="text-2xl font-bold mb-1">Details</h2>
             <div id="modalSub" class="text-gray-600 dark:text-gray-400 mb-6 font-medium text-sm"></div>
 
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8 text-center">
+            <!-- Headline numbers. National titles are shown as pills in #modalSub (titleBannerHtml). -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-center">
                 <div class="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg border border-blue-100 dark:border-blue-900">
-                    <div class="text-3xl font-bold text-blue-700 dark:text-blue-400" id="modalWins">0</div>
-                    <div class="text-xs font-semibold tracking-wide text-blue-500 dark:text-blue-400 uppercase mt-1">Prelim Wins</div>
-                </div>
-                <div class="bg-red-50 dark:bg-red-950 p-4 rounded-lg border border-red-100 dark:border-red-900">
-                    <div class="text-3xl font-bold text-red-700 dark:text-red-400" id="modalLosses">0</div>
-                    <div class="text-xs font-semibold tracking-wide text-red-500 dark:text-red-400 uppercase mt-1">Prelim Losses</div>
-                </div>
-                <div class="bg-green-50 dark:bg-green-950 p-4 rounded-lg border border-green-100 dark:border-green-900">
-                    <div class="text-3xl font-bold text-green-700 dark:text-green-400" id="modalWinPct">0%</div>
-                    <div class="text-xs font-semibold tracking-wide text-green-500 dark:text-green-400 uppercase mt-1">Win Rate</div>
-                </div>
-                <div class="bg-purple-50 dark:bg-purple-950 p-4 rounded-lg border border-purple-100 dark:border-purple-900">
-                    <div class="text-3xl font-bold text-purple-700 dark:text-purple-400" id="modalPoints">0</div>
-                    <div class="text-xs font-semibold tracking-wide text-purple-500 dark:text-purple-400 uppercase mt-1" id="modalPointsLabel">Total Points</div>
+                    <div class="text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400 uppercase">Prelim Record</div>
+                    <div class="text-3xl font-bold text-blue-800 dark:text-blue-300 mt-1" id="modalPrelimRecord">0-0</div>
+                    <div class="text-sm font-semibold text-blue-600 dark:text-blue-400" id="modalPrelimPct">—</div>
                 </div>
                 <div class="bg-indigo-50 dark:bg-indigo-950 p-4 rounded-lg border border-indigo-100 dark:border-indigo-900">
-                    <div class="text-3xl font-bold text-indigo-700 dark:text-indigo-400" id="modalElimWins">0</div>
-                    <div class="text-xs font-semibold tracking-wide text-indigo-500 dark:text-indigo-400 uppercase mt-1">Elim Wins</div>
+                    <div class="text-xs font-semibold tracking-wide text-indigo-600 dark:text-indigo-400 uppercase">Elim Record</div>
+                    <div class="text-3xl font-bold text-indigo-800 dark:text-indigo-300 mt-1" id="modalElimRecord">0-0</div>
+                    <div class="text-sm font-semibold text-indigo-600 dark:text-indigo-400" id="modalElimPct">—</div>
                 </div>
-                <div class="bg-orange-50 dark:bg-orange-950 p-4 rounded-lg border border-orange-100 dark:border-orange-900">
-                    <div class="text-3xl font-bold text-orange-700 dark:text-orange-400" id="modalElimLosses">0</div>
-                    <div class="text-xs font-semibold tracking-wide text-orange-500 dark:text-orange-400 uppercase mt-1">Elim Losses</div>
+                <div class="bg-purple-50 dark:bg-purple-950 p-4 rounded-lg border border-purple-100 dark:border-purple-900">
+                    <div class="text-xs font-semibold tracking-wide text-purple-600 dark:text-purple-400 uppercase" id="modalPointsLabel">Total Points</div>
+                    <div class="text-3xl font-bold text-purple-800 dark:text-purple-300 mt-1" id="modalPoints">0</div>
+                    <div class="text-sm font-semibold text-purple-600 dark:text-purple-400" id="modalPointsSub">&nbsp;</div>
                 </div>
-                <div class="bg-teal-50 dark:bg-teal-950 p-4 rounded-lg border border-teal-100 dark:border-teal-900">
-                    <div class="text-3xl font-bold text-teal-700 dark:text-teal-400" id="modalElimWinPct">0%</div>
-                    <div class="text-xs font-semibold tracking-wide text-teal-500 dark:text-teal-400 uppercase mt-1">Elim Win Rate</div>
-                </div>
-                <div class="bg-cyan-50 dark:bg-cyan-950 p-4 rounded-lg border border-cyan-100 dark:border-cyan-900">
-                    <div class="text-3xl font-bold text-cyan-700 dark:text-cyan-400" id="modalAffWinPct">—</div>
-                    <div class="text-xs font-semibold tracking-wide text-cyan-500 dark:text-cyan-400 uppercase mt-1">Aff Win Rate</div>
-                </div>
-                <div class="bg-rose-50 dark:bg-rose-950 p-4 rounded-lg border border-rose-100 dark:border-rose-900">
-                    <div class="text-3xl font-bold text-rose-700 dark:text-rose-400" id="modalNegWinPct">—</div>
-                    <div class="text-xs font-semibold tracking-wide text-rose-500 dark:text-rose-400 uppercase mt-1">Neg Win Rate</div>
-                </div>
-                <div class="bg-amber-50 dark:bg-amber-950 p-4 rounded-lg border border-amber-100 dark:border-amber-900">
-                    <div class="text-3xl font-bold text-amber-700 dark:text-amber-400" id="modalTitles">0</div>
-                    <div class="text-xs font-semibold tracking-wide text-amber-500 dark:text-amber-400 uppercase mt-1">🏆 Championships</div>
+                <div class="bg-amber-50 dark:bg-amber-950 p-4 rounded-lg border border-amber-200 dark:border-amber-900">
+                    <div class="text-xs font-semibold tracking-wide text-amber-700 dark:text-amber-400 uppercase">🏆 Championships</div>
+                    <div class="text-3xl font-bold text-amber-700 dark:text-amber-300 mt-1" id="modalTitles">0</div>
+                    <div class="text-sm font-semibold text-amber-700 dark:text-amber-400" id="modalTitlesSub">&nbsp;</div>
                 </div>
             </div>
+
+            <!-- Aff/Neg record: overall, prelims, elims. Filled by renderSideRecord() -->
+            <div id="modalSides" class="mb-8 rounded-lg border dark:border-gray-700 overflow-hidden"></div>
 
             <h3 class="text-lg font-bold mb-3 border-b dark:border-gray-700 pb-2 text-gray-800 dark:text-gray-100">Tournament History</h3>
             <div class="overflow-x-auto">
@@ -375,28 +360,90 @@
             el.textContent = `Data through: ${latest}${when ? ' (' + when + ')' : ''} · ${seasonCount} tournament${seasonCount === 1 ? '' : 's'} in ${latestSeason} · ${total} tournaments, ${tournamentLogs.length} results since ${allSeasons[allSeasons.length - 1]}`;
         }
 
+        // Aff/Neg split into prelims and elims, per tournamentLogs row, from data/sides.json (built from the
+        // head-to-head matchups by tools/h2h/sides.py). The rows' own 'Aff Wins'... columns can't be split by
+        // round type and mix definitions across sources, so they are only a fallback for rows the file lacks.
+        let SIDES = null;
+        fetch('data/sides.json', { cache: 'no-cache' })
+            .then(r => r.ok ? r.json() : null)
+            .then(d => { if (!d || !d.rows) return; SIDES = d; renderCircuitSideSplit(); if (lastModalArgs && document.getElementById('detailsModal').classList.contains('active')) openModal(...lastModalArgs); })
+            .catch(() => {});
+
+        // -> { p: [AffW, AffL, NegW, NegL] prelims, e: [...] elims, u: [...] not split (no matchup data) }
+        function sideCounts(log) {
+            const v = SIDES && SIDES.rows[log.Year + '|' + log.Tournament] && SIDES.rows[log.Year + '|' + log.Tournament][log.Team];
+            if (v) return { p: v.slice(0, 4), e: v.slice(4, 8), u: [0, 0, 0, 0] };
+            return { p: [0, 0, 0, 0], e: [0, 0, 0, 0], u: [log['Aff Wins'] || 0, log['Aff Losses'] || 0, log['Neg Wins'] || 0, log['Neg Losses'] || 0] };
+        }
+
+        function sumSides(logs) {
+            const t = { p: [0, 0, 0, 0], e: [0, 0, 0, 0], u: [0, 0, 0, 0], unsplit: 0, none: 0 };
+            logs.forEach(log => {
+                const c = sideCounts(log);
+                for (let i = 0; i < 4; i++) { t.p[i] += c.p[i]; t.e[i] += c.e[i]; t.u[i] += c.u[i]; }
+                if (c.u.some(x => x)) t.unsplit++;
+                else if (!c.p.some(x => x) && !c.e.some(x => x) && SIDES) t.none++;
+            });
+            t.o = t.p.map((x, i) => x + t.e[i] + t.u[i]);
+            return t;
+        }
+
+        function pctText(w, l) { return (w + l) > 0 ? ((w / (w + l)) * 100).toFixed(1) + '%' : '—'; }
+
+        function sideCell(w, l, color) {
+            const n = w + l;
+            if (!n) return `<td class="p-2 sm:p-3 text-gray-400 dark:text-gray-500">—</td>`;
+            const pct = (w / n) * 100;
+            return `<td class="p-2 sm:p-3">
+                <div class="flex flex-wrap items-baseline gap-x-2"><span class="text-lg font-bold ${color.text}">${pct.toFixed(1)}%</span><span class="text-gray-500 dark:text-gray-400 whitespace-nowrap">${w}-${l}</span></div>
+                <div class="mt-1 h-1.5 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden"><div class="h-full rounded-full ${color.bar}" style="width:${pct.toFixed(1)}%"></div></div>
+            </td>`;
+        }
+
+        function renderSideRecord(logs) {
+            const t = sumSides(logs);
+            const aff = { text: 'text-cyan-700 dark:text-cyan-400', bar: 'bg-cyan-500' };
+            const neg = { text: 'text-rose-700 dark:text-rose-400', bar: 'bg-rose-500' };
+            const row = (label, a, extra = '') => `<tr class="border-t dark:border-gray-700"><th scope="row" class="p-2 sm:p-3 text-left font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">${label}${extra}</th>${sideCell(a[0], a[1], aff)}${sideCell(a[2], a[3], neg)}</tr>`;
+            const notes = [];
+            if (t.unsplit) notes.push(`${t.unsplit} result${t.unsplit === 1 ? ' has' : 's have'} no round-by-round record, so ${t.unsplit === 1 ? 'it counts' : 'they count'} in Overall only.`);
+            if (t.none) notes.push(`${t.none} result${t.none === 1 ? ' has' : 's have'} no side information in the source and ${t.none === 1 ? 'is' : 'are'} left out.`);
+            notes.push('Byes and walkovers are not debates, so they are left out here (the records above count them as wins).');
+            document.getElementById('modalSides').innerHTML = `
+                <table class="w-full text-sm">
+                    <thead class="bg-gray-50 dark:bg-gray-700">
+                        <tr><th class="p-2 sm:p-3 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-gray-300">Win rate by side</th>
+                            <th class="p-2 sm:p-3 text-left text-xs uppercase tracking-wide text-cyan-700 dark:text-cyan-400">Aff</th>
+                            <th class="p-2 sm:p-3 text-left text-xs uppercase tracking-wide text-rose-700 dark:text-rose-400">Neg</th></tr>
+                    </thead>
+                    <tbody>${row('Overall', t.o)}${row('Prelims', t.p)}${row('Elims', t.e)}</tbody>
+                </table>
+                <div class="px-3 py-2 text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-900 border-t dark:border-gray-700">${notes.join(' ')}</div>`;
+        }
+
         function renderCircuitSideSplit() {
             const season = document.getElementById('seasonFilter').value;
             const isAllTime = (currentViewMode === 'partnerships' || currentViewMode === 'schoolsAllTime' || currentViewMode === 'debaters');
             const showAllTime = isAllTime || season === 'All';
             const logs = showAllTime ? tournamentLogs : tournamentLogs.filter(log => log.Year === season);
 
-            let affWins = 0, affLosses = 0, negWins = 0, negLosses = 0;
-            logs.forEach(log => {
-                affWins += (log['Aff Wins'] || 0);
-                affLosses += (log['Aff Losses'] || 0);
-                negWins += (log['Neg Wins'] || 0);
-                negLosses += (log['Neg Losses'] || 0);
-            });
-            const affTotal = affWins + affLosses;
-            const negTotal = negWins + negLosses;
             const el = document.getElementById('circuitSideSplit');
             if (!el) return;
-            if (affTotal === 0 && negTotal === 0) { el.textContent = ''; return; }
-            const affPct = affTotal > 0 ? ((affWins / affTotal) * 100).toFixed(1) : '—';
-            const negPct = negTotal > 0 ? ((negWins / negTotal) * 100).toFixed(1) : '—';
             const label = showAllTime ? 'All-time' : season;
-            el.innerHTML = `${label} side split: <span class="font-semibold text-cyan-600 dark:text-cyan-400">Aff ${affWins}-${affLosses} (${affPct}%)</span> &middot; <span class="font-semibold text-rose-600 dark:text-rose-400">Neg ${negWins}-${negLosses} (${negPct}%)</span>`;
+            // Circuit totals count each debate once, from the per-season debate counts in data/sides.json.
+            const seasons = SIDES && SIDES.seasons ? Object.keys(SIDES.seasons).filter(y => showAllTime || y === season) : [];
+            if (!seasons.length) {
+                let affWins = 0, affLosses = 0, negWins = 0, negLosses = 0;
+                logs.forEach(log => { affWins += (log['Aff Wins'] || 0); affLosses += (log['Aff Losses'] || 0); negWins += (log['Neg Wins'] || 0); negLosses += (log['Neg Losses'] || 0); });
+                if (!(affWins + affLosses + negWins + negLosses)) { el.textContent = ''; return; }
+                el.innerHTML = `${escHtml(label)} side split: <span class="font-semibold text-cyan-600 dark:text-cyan-400">Aff ${pctText(affWins, affLosses)}</span> &middot; <span class="font-semibold text-rose-600 dark:text-rose-400">Neg ${pctText(negWins, negLosses)}</span>`;
+                return;
+            }
+            const c = [0, 0, 0, 0];
+            seasons.forEach(y => SIDES.seasons[y].forEach((v, i) => c[i] += v));
+            const part = (name, a, n) => (a + n) ? `<span class="whitespace-nowrap"><span class="text-gray-700 dark:text-gray-200 font-semibold">${name}</span> <span class="font-semibold text-cyan-600 dark:text-cyan-400">Aff ${pctText(a, n)}</span> &middot; <span class="font-semibold text-rose-600 dark:text-rose-400">Neg ${pctText(n, a)}</span> <span class="text-gray-400">(${(a + n).toLocaleString()})</span></span>` : '';
+            el.innerHTML = `<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1"><span>${escHtml(label)} side win rates:</span>` +
+                [part('Overall', c[0] + c[2], c[1] + c[3]), part('Prelims', c[0], c[1]), part('Elims', c[2], c[3])].filter(Boolean).join('') + '</div>';
         }
 
         // Rolls summaryData up into a per-debater career total: every
@@ -1120,11 +1167,13 @@
                 const label = `${t.year} ${t.titles.join(' & ')} National Champion${t.titles.length > 1 ? 's' : ''}${t.closeout ? ` (${t.closeout} closed out, co-champions)` : ''}`;
                 return withPartner && t.partner ? `${label} (with ${t.partner})` : label;
             });
-            return `<div class="mt-1 text-amber-600 dark:text-amber-400 font-semibold">🏆 ${parts.map(escHtml).join(' &middot; ')}</div>`;
+            return `<div class="mt-3 flex flex-wrap gap-2">${parts.map(p => `<span class="inline-flex items-center gap-1 rounded-full bg-amber-100 dark:bg-amber-900 text-amber-800 dark:text-amber-200 border border-amber-300 dark:border-amber-700 px-3 py-1 text-xs sm:text-sm font-bold">🏆 ${escHtml(p)}</span>`).join('')}</div>`;
         }
 
+        let lastModalArgs = null;
         function openModal(type, value, year = null) {
             if(!value) return;
+            lastModalArgs = [type, value, year];
             
             let filteredLogs = [];
             let title = "";
@@ -1232,10 +1281,6 @@
             let displayedPoints = 0;
             let elimWins = 0;
             let elimLosses = 0;
-            let affWins = 0;
-            let affLosses = 0;
-            let negWins = 0;
-            let negLosses = 0;
             let titles = 0;
 
             const historyHtml = filteredLogs.map((log, index) => {
@@ -1243,10 +1288,6 @@
                 totalLosses += (log['Prelim Losses'] || 0);
                 elimWins += (log['Elim Wins'] || 0);
                 elimLosses += (log['Elim Losses'] || 0);
-                affWins += (log['Aff Wins'] || 0);
-                affLosses += (log['Aff Losses'] || 0);
-                negWins += (log['Neg Wins'] || 0);
-                negLosses += (log['Neg Losses'] || 0);
 
                 let isTop4 = (type === 'seasonPoints' && index < 4);
                 let isChampion = (log['Elim Wins'] || 0) > 0 && (log['Elim Losses'] || 0) === 0;
@@ -1281,24 +1322,20 @@
             const elimWinPct = (elimWins + elimLosses) > 0
                 ? ((elimWins / (elimWins + elimLosses)) * 100).toFixed(1)
                 : 0;
-            const affTotal = affWins + affLosses;
-            const negTotal = negWins + negLosses;
-            const affWinPct = affTotal > 0 ? ((affWins / affTotal) * 100).toFixed(1) + '%' : '—';
-            const negWinPct = negTotal > 0 ? ((negWins / negTotal) * 100).toFixed(1) + '%' : '—';
 
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalSub').innerHTML = sub;
-            document.getElementById('modalWins').innerText = totalWins;
-            document.getElementById('modalLosses').innerText = totalLosses;
-            document.getElementById('modalWinPct').innerText = winPct + '%';
+            document.getElementById('modalPrelimRecord').innerText = `${totalWins}-${totalLosses}`;
+            document.getElementById('modalPrelimPct').innerText = (totalWins + totalLosses) ? `${winPct}% win rate` : '—';
+            document.getElementById('modalElimRecord').innerText = `${elimWins}-${elimLosses}`;
+            document.getElementById('modalElimPct').innerText = (elimWins + elimLosses) ? `${elimWinPct}% win rate` : 'no elims';
             document.getElementById('modalPoints').innerText = displayedPoints.toFixed(2);
             document.getElementById('modalPointsLabel').innerText = pointsLabel;
-            document.getElementById('modalElimWins').innerText = elimWins;
-            document.getElementById('modalElimLosses').innerText = elimLosses;
-            document.getElementById('modalElimWinPct').innerText = elimWinPct + '%';
-            document.getElementById('modalAffWinPct').innerText = affWinPct;
-            document.getElementById('modalNegWinPct').innerText = negWinPct;
+            const tourneyCount = new Set(filteredLogs.map(l => l.Year + '||' + l.Tournament)).size;
+            document.getElementById('modalPointsSub').innerText = `${tourneyCount} tournament${tourneyCount === 1 ? '' : 's'}`;
             document.getElementById('modalTitles').innerText = titles + natTitleCount;
+            document.getElementById('modalTitlesSub').innerText = natTitleCount ? `incl. ${natTitleCount} national` : (titles ? 'tournament wins' : '\u00a0');
+            renderSideRecord(filteredLogs);
 
             document.getElementById('modalHistory').innerHTML = historyHtml;
 

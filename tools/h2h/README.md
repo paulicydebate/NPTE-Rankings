@@ -9,6 +9,7 @@ The site's Head-to-Head page (`/h2h.html`) reads `data/h2h.json` written by this
 |---|---|
 | `matchups.csv` | one row per debate/meeting (byes included as status BYE): season, tournament, tourn_order, round, round_order, round_type, aff_team, aff_debaters, neg_team, neg_debaters, sides_known, winner, ballots, judges, status, note, source |
 | `../../data/h2h.json` | matchup data read by the site's Head-to-Head page (h2h.html) |
+| `../../data/sides.json` | per-team and per-season Aff/Neg records split into prelims and elims, read by the rankings page (index.html); written by sides.py at the end of the build |
 | `debater_ids.csv` | every debater id (canonical site spelling after NAME_ALIASES), whether on the site, source spellings seen, possible duplicates (never merged) |
 | `uncertain_matches.csv` | source teams matched to a site team with a fuzzy name match |
 | `teams_not_on_site.csv` | teams in the sources that have no row on the site for that tournament |
