@@ -15,7 +15,7 @@ Output: {"v": 1, "built": date, "fields": [...], "rows": {"<Year>|<Tournament>":
 "seasons" counts each debate once (the circuit-wide split); "rows" counts it once per team.
 The 8 ints are prelim Aff W, Aff L, Neg W, Neg L, then elim Aff W, Aff L, Neg W, Neg L.
 A site row missing from "rows" has no matchup data (the page then falls back to its own columns for the overall split)."""
-import csv, datetime, json, os, re, sys
+import csv, datetime, difflib, json, os, re, sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +38,7 @@ def main():
 
     def names_of(row):
         d1, d2 = row.get('Debater 1') or '', row.get('Debater 2') or ''
-        if '/' in d1:                                   # group entry ("A/B/C _"): match on surnames
+        if '/' in d1 and d1.rstrip().endswith('_'):     # group entry ("A/B/C _"): match on surnames; not "Aly they/them"
             return 'group', frozenset(s.strip().lower() for s in d1.rstrip(' _').split('/'))
         return 'names', frozenset(canon(n) for n in (d1, d2) if n and n.strip().upper() not in ('N/A', 'NA', 'TBA', 'TBD'))
 
@@ -59,9 +59,16 @@ def main():
             hit = table.get(k)
             if hit and len(hit) == 1:
                 return hit[0]
+        # last resort: one debater matches exactly and the other shares a first name ("Aly" vs "Aly Greaver")
+        if len(s) == 2:
+            hits = [i for (tt, ss), ii in exact.items() if tt == t and len(ss) == 2 and len(ss & s) == 1
+                    and {n.split()[0] for n in ss - s} == {n.split()[0] for n in s - ss} for i in ii]
+            if len(hits) == 1:
+                return hits[0]
         return None
 
     agg = defaultdict(lambda: [0] * 8)
+    votes = defaultdict(Counter)                 # rankings-site name -> Counter(head-to-head name), for profile links
     seasons = defaultdict(lambda: [0] * 4)       # per season, each debate once: prelim Aff W, prelim Neg W, elim Aff W, elim Neg W
     notes = Counter()
     unmatched = Counter()
@@ -79,15 +86,27 @@ def main():
                 unmatched[m['tournament']] += 1
                 continue
             agg[i][base + side + (0 if m['winner'] == team else 1)] += 1
+            row = site['logs'][i]
+            sn = [na.get((row.get(k) or '').strip().lower(), (row.get(k) or '').strip()) for k in ('Debater 1', 'Debater 2')]
+            hn = [n.strip() for n in team.split(' & ') if n.strip()]
+            if len(sn) == 2 and len(hn) == 2 and not sn[0].rstrip().endswith('_'):
+                r = lambda a, b: difflib.SequenceMatcher(None, a.lower(), b.lower()).ratio()
+                pairs = zip(sn, hn) if r(sn[0], hn[0]) + r(sn[1], hn[1]) >= r(sn[0], hn[1]) + r(sn[1], hn[0]) else zip(sn, reversed(hn))
+                for a, b in pairs:
+                    votes[a][b] += 1
     rows = defaultdict(dict)
     for i, v in agg.items():
         r = site['logs'][i]
         rows[r['Year'] + '|' + r['Tournament']][r['Team']] = v
+    # names the Head-to-Head page knows a rankings debater by, where they differ (merged name changes, pronoun or
+    # nickname annotations); the rankings page uses this to build its links to h2h.html
+    h2h_names = {a: c.most_common(1)[0][0] for a, c in votes.items() if a and c.most_common(1)[0][0] != a}
     notes['team_debates_not_matched_to_a_site_row'] = sum(unmatched.values())
     notes['site_rows_with_side_data'] = len(agg)
     notes['site_rows_total'] = len(site['logs'])
     out = {'v': 1, 'built': datetime.date.today().isoformat(), 'fields': FIELDS, 'rows': rows,
            'seasons': dict(sorted(seasons.items())), 'season_fields': ['prelim_aff_w', 'prelim_neg_w', 'elim_aff_w', 'elim_neg_w'],
+           'h2h_names': dict(sorted(h2h_names.items())),
            'notes': dict(notes),
            'unmatched_by_tournament': dict(unmatched.most_common())}
     dst = os.path.join(REPO, 'data', 'sides.json')

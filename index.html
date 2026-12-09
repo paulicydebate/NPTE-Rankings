@@ -114,7 +114,9 @@
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 relative m-4">
             <button type="button" onclick="closeModal()" aria-label="Close" class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 text-3xl font-bold leading-none">&times;</button>
             <h2 id="modalTitle" class="text-2xl font-bold mb-1">Details</h2>
-            <div id="modalSub" class="text-gray-600 dark:text-gray-400 mb-6 font-medium text-sm"></div>
+            <div id="modalSub" class="text-gray-600 dark:text-gray-400 mb-3 font-medium text-sm"></div>
+            <a id="modalH2H" href="h2h.html" class="hidden mb-5 inline-flex items-center gap-1.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 px-3 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700">⚔️ Head-to-head record &rarr;</a>
+            <div id="modalH2HGap" class="mb-3"></div>
 
             <!-- Headline numbers. National titles are shown as pills in #modalSub (titleBannerHtml). -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-center">
@@ -386,6 +388,25 @@
             });
             t.o = t.p.map((x, i) => x + t.e[i] + t.u[i]);
             return t;
+        }
+
+        // Link from a team/debater profile to the Head-to-Head page, filtered to them. The H2H data knows a few people
+        // by another name (merged name changes, nickname/pronoun annotations); data/sides.json lists those.
+        const H2H_PLACEHOLDERS = new Set(['n/a', 'na', 'tba', 'tbd', '']);
+        function h2hName(n) {
+            const c = canonicalName(n);
+            return (SIDES && SIDES.h2h_names && SIDES.h2h_names[c]) || c.replace(/\s*\([^()]*\)/g, '').trim();
+        }
+        function setH2HLink(names, season) {
+            const el = document.getElementById('modalH2H');
+            const real = (names || []).filter(n => n && !H2H_PLACEHOLDERS.has(n.trim().toLowerCase()) && !/_\s*$/.test(n));
+            if (!real.length || real.length !== (names || []).filter(n => n && !H2H_PLACEHOLDERS.has(n.trim().toLowerCase())).length) {
+                el.classList.add('hidden'); el.style.display = 'none'; document.getElementById('modalH2HGap').style.display = ''; return;
+            }
+            const q = new URLSearchParams({ mode: real.length === 2 ? 'p' : 'd', a: real.map(h2hName).join(' & ') });
+            if (season) q.set('s', season);
+            el.href = 'h2h.html?' + q.toString();
+            el.classList.remove('hidden'); el.style.display = ''; document.getElementById('modalH2HGap').style.display = 'none';
         }
 
         function pctText(w, l) { return (w + l) > 0 ? ((w / (w + l)) * 100).toFixed(1) + '%' : '—'; }
@@ -1332,6 +1353,9 @@
                 ? ((elimWins / (elimWins + elimLosses)) * 100).toFixed(1)
                 : 0;
 
+            if (type === 'debater') setH2HLink([value]);
+            else if ((type === 'team' || type === 'seasonPoints') && filteredLogs.length) setH2HLink([filteredLogs[0]['Debater 1'], filteredLogs[0]['Debater 2']], type === 'seasonPoints' ? year : null);
+            else setH2HLink([]);
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalSub').innerHTML = sub;
             document.getElementById('modalPrelimRecord').innerText = `${totalWins}-${totalLosses}`;
