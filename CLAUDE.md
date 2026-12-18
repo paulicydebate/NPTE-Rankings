@@ -104,6 +104,20 @@ anything from an untrusted download.
   Bootstrap the tables print borderless and pdfplumber finds nothing.
   Non-Open divisions are saved as `<Tournament> (Junior).pdf` /
   `(Novice).pdf` in `source_pdfs/FTN/` and stay out of `tournamentLogs`.
+- **`ftn_packet.py`** — FTN "Result Sheets" packet PDFs (dompdf exports a
+  tournament director sends, e.g. PSCFA Fall Champs 2026). In these the
+  elim rows' Decision cell is merged with the speaker cells, so every
+  parser reads elim decisions as blank. It recovers them from the Decision
+  column and writes HTML in FTN's web layout; print that with
+  `ftn_print.js` (`file://` URL) to get the PDF the parsers read, keep the
+  original as `<Tournament> (original packet, all divisions).pdf`, and
+  check the round trip (every round, decision and speaker cell).
+- **Forfeits:** `9- 0` in both speaker cells is FTN's forfeit marker (the
+  team did not debate). A team that forfeited every prelim is left out of
+  `tournamentLogs` (Paul, PSCFA Fall Champs 2026); its opponents keep the
+  win as the sheet records it. `tools/h2h/p_ftn.py` marks those rounds
+  `FORFEIT`, so head-to-head and the side win rates do not count them as
+  debates, and the speaker-points build takes no judge decision from them.
 - **`speechwire_scraper.py`** — two input formats:
   - Older/combined: one PDF with a standings table (OCR'd via Tesseract,
     SpeechWire obfuscates its font) plus a bracket-tree page.
@@ -151,6 +165,14 @@ just the new tournament's rows from `tournamentLogs`.
 
 `h2h.html` + `assets/h2h.js`/`assets/h2h.css` read `data/h2h.json` (matchups only),
 built by `tools/h2h/build.py` (see `tools/h2h/README.md`). There is no ELO feature.
+
+The rankings page's side win rates (front-page line and the "Win rate by
+side" table in every profile: Overall / Prelims / Elims) read
+`data/sides.json`, written by `tools/h2h/sides.py` at the end of every
+`build.py` run, so rebuild head-to-head after each ingest. Counted from the
+matchups, not the `Aff Wins`/`Neg Wins`... columns in `tournamentLogs`
+(those mix prelim-only and prelim+elim definitions across sources); rows
+missing from the file fall back to those columns for Overall only.
 
 ## Private speaker-points page
 
