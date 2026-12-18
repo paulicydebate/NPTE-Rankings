@@ -40,6 +40,10 @@ SPEC = {
     'The Bernacchi - 2026': [('Open', 'Open NPDA'), ('Novice', 'Novice NPDA', 'ftn', 'The Bernacchi - 2026 (Novice).pdf')],
     'I70 Lane - 2026': [('Open', 'Open NPDA')],
     'I70 Hunsaker - 2026': [('Open', 'Open NPDA')],
+    'NPDA Fall Champs - 2026': [('Open', 'Senior NPDA Debate'),
+                                ('Junior', 'Junior NPDA Debate', 'ftn', 'NPDA Fall Champs - 2026 (Junior).pdf')],
+    'PSCFA Fall Champs - 2026': [('Open', 'Open Parli'), ('Junior', 'Junior Parli', 'ftn', 'PSCFA Fall Champs - 2026 (Junior).pdf'),
+                                 ('Novice', 'Novice Parli', 'ftn', 'PSCFA Fall Champs - 2026 (Novice).pdf')],
 }
 DIV_ORDER = {'Open': 0, 'Junior': 1, 'Novice': 2}
 RUN_NOTES = []
@@ -408,11 +412,13 @@ def main():
 _FTN_STD = {}
 def standings_for(t, div):
     """{frozenset(last names): prelim wins} from the tab report itself (FTN header 'N Wins'; Tabroom 'WinPm' in Prelim Seeds)."""
-    plat = {'GGO - 2026': 'FTN', 'Crossman - 2026': 'FTN', 'Grossmont Griffin - 2026': 'FTN', 'The Bernacchi - 2026': 'FTN', 'Sunset Cliffs - 2026': 'FTN'}
+    plat = {'GGO - 2026': 'FTN', 'Crossman - 2026': 'FTN', 'Grossmont Griffin - 2026': 'FTN', 'The Bernacchi - 2026': 'FTN', 'Sunset Cliffs - 2026': 'FTN',
+            'NPDA Fall Champs - 2026': 'FTN', 'PSCFA Fall Champs - 2026': 'FTN'}
     if t in plat:
         fn = {('GGO - 2026', 'Open'): 'GGO26.pdf', ('Crossman - 2026', 'Open'): 'Crossman Invitational - 2026.pdf',
               ('Grossmont Griffin - 2026', 'Open'): 'Grossmont Griffin - 2026.pdf', ('The Bernacchi - 2026', 'Open'): 'The Bernacchi - 2026.pdf',
-              ('Sunset Cliffs - 2026', 'Open'): 'Sunset Cliffs - 2026.pdf'}.get((t, div))
+              ('Sunset Cliffs - 2026', 'Open'): 'Sunset Cliffs - 2026.pdf',
+              ('NPDA Fall Champs - 2026', 'Open'): 'NPDA Fall Champs - 2026.pdf', ('PSCFA Fall Champs - 2026', 'Open'): 'PSCFA Fall Champs - 2026.pdf'}.get((t, div))
         if fn is None:
             fn = [s[3] for s in SPEC[t] if s[0] == div][0]
         _, info = p_ftn.parse(FT + fn)
@@ -527,6 +533,12 @@ STATUS = {   # (tournament, division) -> (status, detail)
     ('I70 Lane - 2026', 'Open'): ('scraped', 'Tabroom "Open NPDA"'),
     ('I70 Lane - 2026', 'Novice'): ('not offered', '"Novice NPDA" is on the Tabroom event list but has 0 entries and 0 rounds (re-exported 2026-12-01, tourn_id 40823), so it did not run'),
     ('I70 Hunsaker - 2026', 'Open'): ('scraped', 'Tabroom "Open NPDA"'),
+    ('NPDA Fall Champs - 2026', 'Open'): ('scraped', 'FTN "Senior NPDA Debate"; 21 teams'),
+    ('NPDA Fall Champs - 2026', 'Junior'): ('scraped', 'FTN "Junior NPDA Debate" (archived in main); 3 teams, so below the III.J minimum'),
+    ('NPDA Fall Champs - 2026', 'Novice'): ('not offered', 'FTN results index (checked 2026-12-18) lists only Senior and Junior NPDA Debate'),
+    ('PSCFA Fall Champs - 2026', 'Open'): ('scraped', 'Open Parli, from Paul\'s packet re-laid-out in FTN format (results not on FTN); 37 entries; FORFEIT rows kept'),
+    ('PSCFA Fall Champs - 2026', 'Junior'): ('scraped', 'Junior Parli, same packet'),
+    ('PSCFA Fall Champs - 2026', 'Novice'): ('scraped', 'Novice Parli, same packet'),
     ('I70 Hunsaker - 2026', 'Novice'): ('not offered', '"Novice NPDA" has 0 entries and 0 rounds (re-exported 2026-12-01, tourn_id 40822)'),
 }
 EXCLUDED = {
@@ -591,9 +603,9 @@ def write_coverage(rows, divs, checks, wl, el, qn, nn, dups, debs, parse_issues,
     L.append('- **One champion + consistent elim tree** (each round\'s entrants = previous round\'s winners plus bye teams):')
     for t, dv, champ, fin, eord, eiss in el:
         if champ:
-            L.append(f'  - {t} / {dv}: {" > ".join(reversed(eord))}: champion **{champ}**, finalist {fin}. Tree consistent.')
+            L.append(f'  - {t} / {dv}: {" > ".join(reversed(eord or []))}: champion **{champ}**, finalist {fin}. Tree consistent.')
         else:
-            L.append(f'  - {t} / {dv}: {" > ".join(reversed(eord))}: ' + ('; '.join(eiss) if eiss else 'no champion found'))
+            L.append(f'  - {t} / {dv}: {" > ".join(reversed(eord or []))}: ' + ('; '.join(eiss) if eiss else 'no champion found'))
     L.append('')
     L.append('## Low-confidence parses and things to know\n')
     L.append('- **Paul Winters 2026 Parli Junior (manual read).** The OCR reader mis-read team codes and sides on this page (e.g. "SPMJ" read as "SPM3"/"SPM)", '

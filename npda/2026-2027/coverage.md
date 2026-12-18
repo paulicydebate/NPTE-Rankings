@@ -18,6 +18,8 @@ Files: `matchups.csv` (one row per debate incl. BYE / WALKOVER rows), `divisions
 | The Bernacchi - 2026 | scraped (14 teams, 4 prelims, champion Elisandra Moulitsas-Batista & Hannah Schroers) | not offered | partial (10 teams, 4 prelims, no single champion) |
 | I70 Lane - 2026 | scraped (23 teams, 5 prelims, champion Lawrence Jin & Travis Johnson) | - | not offered |
 | I70 Hunsaker - 2026 | scraped (16 teams, 5 prelims, champion Lawrence Jin & Travis Johnson) | - | not offered |
+| NPDA Fall Champs - 2026 | scraped (21 teams, 5 prelims, champion Benjamin Brogger & Carson Paul) | scraped (3 teams, 6 prelims) | not offered |
+| PSCFA Fall Champs - 2026 | scraped (37 teams, 4 prelims, champion Trisha Sharma & Samantha Baldus) | scraped (24 teams, 4 prelims, no single champion) | scraped (30 teams, 4 prelims, no single champion) |
 
 Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported in `divisions.csv`; nothing is scored. GGO has only 3 prelims in both divisions, so neither meets the 4-prelim minimum.
 
@@ -87,9 +89,21 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
 - **Open**: scraped. Tabroom "Open NPDA".
 - **Novice**: not offered. "Novice NPDA" has 0 entries and 0 rounds (re-exported 2026-12-01, tourn_id 40822).
 
+### NPDA Fall Champs - 2026
+
+- **Open**: scraped. FTN "Senior NPDA Debate"; 21 teams.
+- **Junior**: scraped. FTN "Junior NPDA Debate" (archived in main); 3 teams, so below the III.J minimum.
+- **Novice**: not offered. FTN results index (checked 2026-12-18) lists only Senior and Junior NPDA Debate.
+
+### PSCFA Fall Champs - 2026
+
+- **Open**: scraped. Open Parli, from Paul's packet re-laid-out in FTN format (results not on FTN); 37 entries; FORFEIT rows kept.
+- **Junior**: scraped. Junior Parli, same packet.
+- **Novice**: scraped. Novice Parli, same packet.
+
 ## Checks
 
-- **Open unchanged**: 612 Open rows in `matchups.csv` vs 612 2026-27 rows in `tools/h2h/matchups.csv`; all 17 original columns identical (same winners, statuses, notes, sources): **True**. One deliberate exception: `round_order` of the 6 Griffin Open 'Bronze' rows is 104 here (was 109, i.e. after the Final); the Bronze round is played before the Gold round. Row order inside Griffin differs for the same reason.
+- **Open unchanged**: 773 Open rows in `matchups.csv` vs 773 2026-27 rows in `tools/h2h/matchups.csv`; all 17 original columns identical (same winners, statuses, notes, sources): **True**. One deliberate exception: `round_order` of the 6 Griffin Open 'Bronze' rows is 104 here (was 109, i.e. after the Final); the Bronze round is played before the Gold round. Row order inside Griffin differs for the same reason.
 - **Prelim W-L vs the source's own standings** (byes count as wins; W&W counts as a win for both):
   - GGO - 2026 / Open: 18 teams in rows vs 18 in standings (FTN tab report "N Wins" header): all match
   - GGO - 2026 / Novice: 11 teams in rows vs 11 in standings (FTN tab report "N Wins" header): all match
@@ -107,6 +121,11 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
   - The Bernacchi - 2026 / Novice: 10 teams in rows vs 10 in standings (FTN tab report "N Wins" header): all match
   - I70 Lane - 2026 / Open: 23 teams in rows vs 23 in standings (Tabroom "Prelim Seeds" WinPm): all match
   - I70 Hunsaker - 2026 / Open: 16 teams in rows vs 16 in standings (Tabroom "Prelim Seeds" WinPm): all match
+  - NPDA Fall Champs - 2026 / Open: 21 teams in rows vs 22 in standings (FTN tab report "N Wins" header): MISMATCH ('(source team not in rows)', ['batista', 'boyle', 'brogger', 'cherif', 'ganie', 'hardy', 'schroers'])
+  - NPDA Fall Champs - 2026 / Junior: 3 teams in rows vs 3 in standings (FTN tab report "N Wins" header): all match
+  - PSCFA Fall Champs - 2026 / Open: 37 teams in rows vs 37 in standings (FTN tab report "N Wins" header): MISMATCH ('Trisha Sharma & Samantha Baldus', "no standings row for ['baldus', 'sharma']"); ('Sam Rothstein & Alex Sur', 'rows give 1 prelim wins, source standings 0'); ('(source team not in rows)', ['bush', 'sharma'])
+  - PSCFA Fall Champs - 2026 / Junior: 24 teams in rows vs 24 in standings (FTN tab report "N Wins" header): all match
+  - PSCFA Fall Champs - 2026 / Novice: 30 teams in rows vs 30 in standings (FTN tab report "N Wins" header): all match
   - Steve Hunt 2026 and Paul Winters 2026 Open (SpeechWire OCR/table text, no machine-readable standings in the parser): the existing `tools/h2h/validation.csv` compares them with the site record: Steve Hunt 26/26 teams match; Paul Winters 26/28 (the 2 mismatches are the forfeits listed below).
 - **One champion + consistent elim tree** (each round's entrants = previous round's winners plus bye teams):
   - GGO - 2026 / Open: Final > Semis > Quarters: champion **Benjamin Brogger & Carson Paul**, finalist Ian Kusmiantoro & Christina Sun. Tree consistent.
@@ -127,6 +146,11 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
   - The Bernacchi - 2026 / Novice: Semis > Quarters: Final: 0 final rows; 2 teams advance from the last round
   - I70 Lane - 2026 / Open: Final > Semis > Quarters > Octos: champion **Lawrence Jin & Travis Johnson**, finalist Elisandra Moulitsas-Batista & Hannah Schroers. Tree consistent.
   - I70 Hunsaker - 2026 / Open: Final > Semis > Quarters: champion **Lawrence Jin & Travis Johnson**, finalist Rohan Gupta & Molly Wladis. Tree consistent.
+  - NPDA Fall Champs - 2026 / Open: Final > Semis > Quarters > Octos: champion **Benjamin Brogger & Carson Paul**, finalist Elisandra Moulitsas-Batista & Hannah Schroers. Tree consistent.
+  - NPDA Fall Champs - 2026 / Junior: : no champion found
+  - PSCFA Fall Champs - 2026 / Open: Final > Semis > Quarters > Octos: champion **Trisha Sharma & Samantha Baldus**, finalist Julius Dawoodtabar & Jacob Blair. Tree consistent.
+  - PSCFA Fall Champs - 2026 / Junior: Final > Bronze: FESTIVAL: Bronze round then 2 parallel Gold ("Final") debates, so no single champion; Gold winners: Samantha Bernard & Arhum Ahmed; Elizabeth Vestnys & Malana Moore
+  - PSCFA Fall Champs - 2026 / Novice: Final > Bronze: FESTIVAL: Bronze round then 3 parallel Gold ("Final") debates, so no single champion; Gold winners: Katie Damko & Nour Eltanahy; Mafalda Pinto Cavin & Guy Reuven; Morgan Cooper & Lillian Zehnder
 
 ## Low-confidence parses and things to know
 
@@ -149,9 +173,15 @@ Sweepstakes thresholds (6+ teams from 3+ schools, 4+ prelims) are only reported 
 - Paul Winters - 2026: R5 RICE MYRD: forfeit recorded on the sheet with no opponent listed
 - Paul Winters - 2026: R4 SMC JPEO: forfeit recorded on the sheet with no opponent listed
 - Grossmont Griffin - 2026: R3: double win (W&W) Troy Kasuga & Karsten Hirasawa vs Leo Aliaga & Evan Rothman
+- NPDA Fall Champs - 2026: R3: same-school prelim ['Hannah Boland', 'Dawid Boles'] vs ['Jayla Hunt-Williams', 'Sam Lo']
+- NPDA Fall Champs - 2026: R6: same-school prelim ['Hannah Boland', 'Dawid Boles'] vs ['Jayla Hunt-Williams', 'Sam Lo']
 
 ### Fuzzy / uncertain team matches to the site (Open, 2026-27)
 
+- Crossman - 2026: Noah Nikolai & Finley Arreola- Chavez -> site Noah Nikolai & Finley Arreola-Chavez ("Finley Arreola- Chavez" matched to site name "Finley Arreola-Chavez" (similarity 1.6))
+- GGO - 2026: Maryam Mohammedi & John Fernandez- Malone -> site Maryam Mohammedi & John Fernandez-Malone ("John Fernandez- Malone" matched to site name "John Fernandez-Malone" (similarity 1.6))
+- Paul Winters - 2026: Christina Sun & Tan Kusmiantoro -> site Ian Kusmiantoro & Christina Sun ("Tan Kusmiantoro" matched to site name "Ian Kusmiantoro" (similarity 1.4))
+- Steve Hunt - 2026: Parliamentary SY -> site Daniel Siu & Jonathan Daoyan Yu (team block missing in source; matched by school + code initials)
 
 ## Likely duplicate names to review (not aliased)
 
@@ -163,10 +193,10 @@ New Junior/Novice names compared (difflib, as in CLAUDE.md) with every name alre
 | Alejandro Silva Lopez | Crossman - 2026 (Novice) | Alicia Lopez | Crossman - 2026 (Novice) |
 | Anthony Nguyen | Sunset Cliffs - 2026 (Junior) | Angelina Nguyen | existing data (10 debates/rows) |
 | JJ Somsuk | Paul Winters - 2026 (Junior) | Jj Somsuk | existing data (12 debates/rows) |
-| Jorge Gonzalez | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice) | Jose Gonzalez | existing data (16 debates/rows) |
+| Jorge Gonzalez | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice); PSCFA Fall Champs - 2026 (Junior) | Jose Gonzalez | existing data (16 debates/rows) |
 | Max Smith | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice) | Madeline Smith | existing data (1 debates/rows) |
-| Max Smith | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice) | Mason Smith | existing data (144 debates/rows) |
-| Tvisha Bhardwaj | Grossmont Griffin - 2026 (Novice) | Vihaan Bhardwaj | existing data (11 debates/rows) |
+| Max Smith | Crossman - 2026 (Novice); Grossmont Griffin - 2026 (Novice) | Mason Smith | existing data (153 debates/rows) |
+| Tvisha Bhardwaj | Grossmont Griffin - 2026 (Novice); PSCFA Fall Champs - 2026 (Novice) | Vihaan Bhardwaj | existing data (16 debates/rows) |
 
 ## Needs a human decision
 

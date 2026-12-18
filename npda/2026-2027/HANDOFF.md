@@ -5,6 +5,8 @@ Everything below was checked against the actual files on branch `npda-2026-27-di
 (files live in `npda/2026-2027/`; the generator is `tools/h2h/npda_divisions.py`). Data pulled/printed on 2026-12-01.
 `coverage.md` in this folder has the longer per-tournament write-up and the full check log; this file is the guide to using the data.
 
+> **Update 2026-12-18:** NPDA Fall Champs - 2026 (Open "Senior NPDA Debate" 21 teams; Junior 3 teams, below the III.J minimum; no Novice division per the FTN results index) and PSCFA Fall Champs - 2026 (Open 37, Junior 24, Novice 30 entries; from Paul's packet re-laid-out in FTN format) were added. PSCFA rows include `FORFEIT` status (19 Open, 4 Junior, 11 Novice): no debate took place, and the team that showed up keeps the win. `matchups.csv` now has 1,264 rows. One PSCFA Open UCSB team (Sam Rothstein & Alex Sur) has an R1 BYE before forfeiting R2-R4; the tournament's standings show it at 0 wins.
+
 > **Update 2026-12-02:** Sunset Cliffs - 2026 (Oct 23-25, FTN) was added in all three divisions: Open ("Senior NPDA", 22 teams), Junior (13 teams) and Novice (17 teams), 4 prelims each. Prelim W-L matches the FTN "N Wins" headers for every team; the Open check's single mismatch is Samantha Bush = Samantha Baldus, an alias Paul confirmed. `matchups.csv` now has 968 rows and `divisions.csv` 18. Counts quoted below describe the original 9-tournament run; `coverage.md` is current. Sunset Cliffs Open's finalist is a three-person team (Lewis Le, Jaden Yoon, Eliz Karabulut).
 
 ## 1. Goal and scope
