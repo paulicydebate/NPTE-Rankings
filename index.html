@@ -45,11 +45,11 @@
             <h1 class="text-xl sm:text-3xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">NPTE National Rankings</h1>
             </div>
             <div class="flex flex-wrap items-center gap-2 sm:justify-end">
-                <a href="h2h.html" class="px-2.5 py-2 sm:p-2.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 text-xs sm:text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-100 whitespace-nowrap">⚔️ Head-to-Head</a>
+                <a href="h2h.html" class="px-2.5 py-2 sm:p-2.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 text-xs sm:text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-100 whitespace-nowrap">Head-to-Head</a>
                 <button id="calcOpenBtn" type="button" onclick="openCalcModal()"
-                    class="px-2.5 py-2 sm:p-2.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 text-xs sm:text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-100 whitespace-nowrap">🧮 Points Calculator</button>
+                    class="px-2.5 py-2 sm:p-2.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 text-xs sm:text-sm font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-100 whitespace-nowrap">Points Calculator</button>
                 <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode"
-                    class="p-2 sm:p-2.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 text-base sm:text-lg leading-none hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">🌙</button>
+                    class="p-2 sm:p-2.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 leading-none hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-100"><svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
             </div>
         </div>
 
@@ -71,9 +71,12 @@
             </select>
             <select id="seasonFilter" aria-label="Season" class="p-3 border rounded-md shadow-sm w-full md:w-48 bg-white dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50 disabled:cursor-not-allowed" onchange="onSeasonChange()">
             </select>
-            <input type="text" id="searchInput" placeholder="Search for a team, school, or debater..." aria-label="Search for a team, school, or debater" class="p-3 border rounded-md shadow-sm flex-1 bg-white dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 dark:placeholder-gray-400 focus:ring-blue-500 focus:border-blue-500" onkeyup="filterData()">
+            <input type="text" id="searchInput" placeholder="Search for a team, school, or debater..." aria-label="Search for a team, school, or debater" class="p-3 border rounded-md shadow-sm flex-1 bg-white dark:bg-gray-800 dark:border-gray-600 dark:text-gray-100 dark:placeholder-gray-400 focus:ring-blue-500 focus:border-blue-500" oninput="filterData(); syncURL()">
         </div>
 
+        <!-- On phones the leaderboard comes first and these notes follow it (order-*); from sm up, the original order -->
+        <div class="flex flex-col">
+        <div class="order-2 sm:order-none mt-4 sm:mt-0">
         <!-- Circuit-wide Aff/Neg split, filled in by renderCircuitSideSplit() -->
         <div id="circuitSideSplit" class="mb-4 text-sm text-gray-500 dark:text-gray-400"></div>
 
@@ -91,9 +94,11 @@
                 <li><strong>Side win rates</strong> (front page and every profile) come from the round-by-round head-to-head data: Overall, Prelims and Elims each count only debates actually held with known sides, so byes, walkovers and forfeits are left out.</li>
                 <li><strong>Titles</strong> count tournaments won (elim wins with no elim loss, so a closeout credits both finalists) plus NPTE/NPDA national championships.</li>
             </ul>
-            <p class="mt-2">Try the 🧮 Points Calculator to score any record.</p>
+            <p class="mt-2">Try the Points Calculator to score any record.</p>
         </details>
 
+        </div>
+        <div class="order-1 sm:order-none">
         <!-- Table: columns depend on the selected view mode, built by renderTableHeader() -->
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
             <div class="overflow-x-auto">
@@ -107,40 +112,42 @@
             </div>
         </div>
         <div id="noResults" class="hidden text-center p-8 text-gray-500 dark:text-gray-400">No records found.</div>
+        </div>
+        </div>
     </div>
 
     <!-- Details Modal -->
     <div id="detailsModal" class="modal fixed inset-0 items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto p-6 relative m-4">
-            <button type="button" onclick="closeModal()" aria-label="Close" class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 text-3xl font-bold leading-none">&times;</button>
+            <button type="button" onclick="closeModal()" aria-label="Close" class="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-3xl font-bold leading-none">&times;</button>
             <h2 id="modalTitle" class="text-2xl font-bold mb-1">Details</h2>
             <div id="modalSub" class="text-gray-600 dark:text-gray-400 mb-3 font-medium text-sm"></div>
-            <a id="modalH2H" href="h2h.html" class="hidden mb-5 inline-flex items-center gap-1.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 px-3 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700">⚔️ Head-to-head record &rarr;</a>
+            <a id="modalH2H" href="h2h.html" class="hidden mb-5 inline-flex items-center gap-1.5 rounded-md border shadow-sm bg-white dark:bg-gray-800 dark:border-gray-600 px-3 py-1.5 text-sm font-semibold text-blue-700 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700">Head-to-head record</a>
             <div id="modalH2HGap" class="mb-3"></div>
 
             <!-- Headline numbers. National titles are shown as pills in #modalSub (titleBannerHtml). -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4 text-center">
-                <div class="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg border border-blue-100 dark:border-blue-900">
-                    <div class="text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400 uppercase">Prelim Record</div>
-                    <div class="text-3xl font-bold text-blue-800 dark:text-blue-300 mt-1" id="modalPrelimRecord">0-0</div>
-                    <div class="text-sm font-semibold text-blue-600 dark:text-blue-400" id="modalPrelimPct">—</div>
+            <dl class="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden border dark:border-gray-700 mb-4">
+                <div class="bg-white dark:bg-gray-800 p-3 sm:p-4">
+                    <dt class="text-sm text-gray-600 dark:text-gray-400">Prelim record</dt>
+                    <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums mt-0.5" id="modalPrelimRecord">0</dd>
+                    <dd class="text-sm text-gray-600 dark:text-gray-400" id="modalPrelimPct">&nbsp;</dd>
                 </div>
-                <div class="bg-indigo-50 dark:bg-indigo-950 p-4 rounded-lg border border-indigo-100 dark:border-indigo-900">
-                    <div class="text-xs font-semibold tracking-wide text-indigo-600 dark:text-indigo-400 uppercase">Elim Record</div>
-                    <div class="text-3xl font-bold text-indigo-800 dark:text-indigo-300 mt-1" id="modalElimRecord">0-0</div>
-                    <div class="text-sm font-semibold text-indigo-600 dark:text-indigo-400" id="modalElimPct">—</div>
+                <div class="bg-white dark:bg-gray-800 p-3 sm:p-4">
+                    <dt class="text-sm text-gray-600 dark:text-gray-400">Elim record</dt>
+                    <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums mt-0.5" id="modalElimRecord">0</dd>
+                    <dd class="text-sm text-gray-600 dark:text-gray-400" id="modalElimPct">&nbsp;</dd>
                 </div>
-                <div class="bg-purple-50 dark:bg-purple-950 p-4 rounded-lg border border-purple-100 dark:border-purple-900">
-                    <div class="text-xs font-semibold tracking-wide text-purple-600 dark:text-purple-400 uppercase" id="modalPointsLabel">Total Points</div>
-                    <div class="text-3xl font-bold text-purple-800 dark:text-purple-300 mt-1" id="modalPoints">0</div>
-                    <div class="text-sm font-semibold text-purple-600 dark:text-purple-400" id="modalPointsSub">&nbsp;</div>
+                <div class="bg-white dark:bg-gray-800 p-3 sm:p-4">
+                    <dt class="text-sm text-gray-600 dark:text-gray-400" id="modalPointsLabel">Total points</dt>
+                    <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums mt-0.5" id="modalPoints">0</dd>
+                    <dd class="text-sm text-gray-600 dark:text-gray-400" id="modalPointsSub">&nbsp;</dd>
                 </div>
-                <div class="bg-amber-50 dark:bg-amber-950 p-4 rounded-lg border border-amber-200 dark:border-amber-900">
-                    <div class="text-xs font-semibold tracking-wide text-amber-700 dark:text-amber-400 uppercase">🏆 Championships</div>
-                    <div class="text-3xl font-bold text-amber-700 dark:text-amber-300 mt-1" id="modalTitles">0</div>
-                    <div class="text-sm font-semibold text-amber-700 dark:text-amber-400" id="modalTitlesSub">&nbsp;</div>
+                <div class="bg-white dark:bg-gray-800 p-3 sm:p-4">
+                    <dt class="text-sm text-gray-600 dark:text-gray-400">Championships</dt>
+                    <dd class="text-2xl font-bold text-gray-900 dark:text-gray-100 tabular-nums mt-0.5" id="modalTitles">0</dd>
+                    <dd class="text-sm text-gray-600 dark:text-gray-400" id="modalTitlesSub">&nbsp;</dd>
                 </div>
-            </div>
+            </dl>
 
             <!-- Aff/Neg record: overall, prelims, elims. Filled by renderSideRecord() -->
             <div id="modalSides" class="mb-8 rounded-lg border dark:border-gray-700 overflow-hidden"></div>
@@ -167,7 +174,7 @@
     <!-- Points Calculator Modal -->
     <div id="calcModal" class="modal fixed inset-0 items-center justify-center z-50" role="dialog" aria-modal="true" aria-labelledby="calcTitle" aria-hidden="true">
         <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 relative m-4">
-            <button type="button" onclick="closeCalcModal()" aria-label="Close" class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-100 text-3xl font-bold leading-none">&times;</button>
+            <button type="button" onclick="closeCalcModal()" aria-label="Close" class="absolute top-2 right-2 w-11 h-11 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 text-3xl font-bold leading-none">&times;</button>
             <h2 id="calcTitle" class="text-2xl font-bold mb-1">Points Calculator</h2>
             <p class="text-gray-600 dark:text-gray-400 mb-6 text-sm">Estimate how many ranking points a performance would be worth, using the same formula the rankings use.</p>
 
@@ -337,9 +344,9 @@
         // side data (older sources where it couldn't be extracted) simply
         // don't contribute - this isn't gated per-row like the modal badges
         // since it's one aggregate over whatever set of logs is in scope.
-        // Optional hand-maintained end dates ('YYYY-MM-DD') keyed by Tournament
-        // name. When the latest tournament has no entry, the page's own
-        // last-modified date (GitHub Pages deploy time) is shown instead.
+        // Optional hand-maintained dates keyed by Tournament name. Without an
+        // entry, the end date from tools/h2h/inputs/tournament_calendar.csv
+        // (carried in data/sides.json) is shown once that file loads.
         const TOURNAMENT_DATES = {
         };
 
@@ -355,9 +362,10 @@
             const seasonCount = new Set(tournamentLogs.filter(l => l.Year === latestSeason).map(l => l.Tournament)).size;
             const total = new Set(tournamentLogs.map(l => l.Year + '||' + l.Tournament)).size;
             let when = TOURNAMENT_DATES[latest] || '';
-            if (!when && document.lastModified) {
-                const d = new Date(document.lastModified);
-                if (!isNaN(d)) when = 'updated ' + d.toLocaleDateString('en-CA');
+            const end = !when && SIDES && SIDES.dates && SIDES.dates[latest];
+            if (end) {
+                const [y, m, d] = end.split('-').map(Number);
+                when = 'ended ' + new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
             }
             el.textContent = `Data through: ${latest}${when ? ' (' + when + ')' : ''} · ${seasonCount} tournament${seasonCount === 1 ? '' : 's'} in ${latestSeason} · ${total} tournaments, ${tournamentLogs.length} results since ${allSeasons[allSeasons.length - 1]}`;
         }
@@ -368,7 +376,7 @@
         let SIDES = null;
         fetch('data/sides.json', { cache: 'no-cache' })
             .then(r => r.ok ? r.json() : null)
-            .then(d => { if (!d || !d.rows) return; SIDES = d; renderCircuitSideSplit(); if (lastModalArgs && document.getElementById('detailsModal').classList.contains('active')) openModal(...lastModalArgs); })
+            .then(d => { if (!d || !d.rows) return; SIDES = d; renderCircuitSideSplit(); renderDataThrough(); if (lastModalArgs && document.getElementById('detailsModal').classList.contains('active')) openModal(lastModalArgs[0], lastModalArgs[1], lastModalArgs[2], { fromHistory: true }); })
             .catch(() => {});
 
         // -> { p: [AffW, AffL, NegW, NegL] prelims, e: [...] elims, u: [...] not split (no matchup data) }
@@ -433,9 +441,9 @@
             document.getElementById('modalSides').innerHTML = `
                 <table class="w-full text-sm">
                     <thead class="bg-gray-50 dark:bg-gray-700">
-                        <tr><th class="p-2 sm:p-3 text-left text-xs uppercase tracking-wide text-gray-500 dark:text-gray-300">Win rate by side</th>
-                            <th class="p-2 sm:p-3 text-left text-xs uppercase tracking-wide text-cyan-700 dark:text-cyan-400">Aff</th>
-                            <th class="p-2 sm:p-3 text-left text-xs uppercase tracking-wide text-rose-700 dark:text-rose-400">Neg</th></tr>
+                        <tr><th class="p-2 sm:p-3 text-left text-sm font-semibold text-gray-600 dark:text-gray-300">Win rate by side</th>
+                            <th class="p-2 sm:p-3 text-left text-sm font-semibold text-cyan-700 dark:text-cyan-400">Aff</th>
+                            <th class="p-2 sm:p-3 text-left text-sm font-semibold text-rose-700 dark:text-rose-400">Neg</th></tr>
                     </thead>
                     <tbody>${row('Overall', t.o)}${row('Prelims', t.p)}${row('Elims', t.e)}</tbody>
                 </table>
@@ -457,12 +465,12 @@
                 let affWins = 0, affLosses = 0, negWins = 0, negLosses = 0;
                 logs.forEach(log => { affWins += (log['Aff Wins'] || 0); affLosses += (log['Aff Losses'] || 0); negWins += (log['Neg Wins'] || 0); negLosses += (log['Neg Losses'] || 0); });
                 if (!(affWins + affLosses + negWins + negLosses)) { el.textContent = ''; return; }
-                el.innerHTML = `${escHtml(label)} side split: <span class="font-semibold text-cyan-600 dark:text-cyan-400">Aff ${pctText(affWins, affLosses)}</span> &middot; <span class="font-semibold text-rose-600 dark:text-rose-400">Neg ${pctText(negWins, negLosses)}</span>`;
+                el.innerHTML = `${escHtml(label)} side split: <span class="font-semibold text-cyan-700 dark:text-cyan-400">Aff ${pctText(affWins, affLosses)}</span> &middot; <span class="font-semibold text-rose-700 dark:text-rose-400">Neg ${pctText(negWins, negLosses)}</span>`;
                 return;
             }
             const c = [0, 0, 0, 0];
             seasons.forEach(y => SIDES.seasons[y].forEach((v, i) => c[i] += v));
-            const part = (name, a, n) => (a + n) ? `<span class="whitespace-nowrap"><span class="text-gray-700 dark:text-gray-200 font-semibold">${name}</span> <span class="font-semibold text-cyan-600 dark:text-cyan-400">Aff ${pctText(a, n)}</span> &middot; <span class="font-semibold text-rose-600 dark:text-rose-400">Neg ${pctText(n, a)}</span> <span class="text-gray-400">(${(a + n).toLocaleString()})</span></span>` : '';
+            const part = (name, a, n) => (a + n) ? `<span class="whitespace-nowrap"><span class="text-gray-700 dark:text-gray-200 font-semibold">${name}</span> <span class="font-semibold text-cyan-700 dark:text-cyan-400">Aff ${pctText(a, n)}</span> &middot; <span class="font-semibold text-rose-700 dark:text-rose-400">Neg ${pctText(n, a)}</span> <span class="text-gray-500 dark:text-gray-400">(${(a + n).toLocaleString()})</span></span>` : '';
             el.innerHTML = `<div class="flex flex-wrap items-baseline gap-x-4 gap-y-1"><span>${escHtml(label)} side win rates:</span>` +
                 [part('Overall', c[0] + c[2], c[1] + c[3]), part('Prelims', c[0], c[1]), part('Elims', c[2], c[3])].filter(Boolean).join('') + '</div>';
         }
@@ -699,6 +707,7 @@
             renderTableHeader();
             filterData();
             renderCircuitSideSplit();
+            syncURL();
         }
 
         function onViewModeChange() {
@@ -721,6 +730,7 @@
             renderTableHeader();
             filterData();
             renderCircuitSideSplit();
+            syncURL();
         }
 
         // The entity sub-selector shown only in the Titles Leaderboard view
@@ -731,6 +741,7 @@
             currentTitlesEntity = document.getElementById('titlesEntityFilter').value;
             renderTableHeader();
             filterData();
+            syncURL();
         }
 
         // The table's columns depend on currentViewMode, so the header row
@@ -744,6 +755,7 @@
             const isAllTime = (effectiveMode === 'partnerships' || effectiveMode === 'schoolsAllTime' || effectiveMode === 'debaters');
             const showRank = isAllTime || season !== 'All';
             const th = 'p-3 font-semibold text-sm text-gray-600 dark:text-gray-300';
+            const seasonTh = season === 'All' ? `<th class="${th}">Season</th>` : '';
 
             const rankTh = `<th id="headerRank" class="${th}" style="${showRank ? '' : 'display:none;'}">Rank</th>`;
             let pointsLabel = isAllTime ? 'Career Points' : 'Points (Top 4)';
@@ -755,7 +767,7 @@
 
             let cols;
             if (effectiveMode === 'teams') {
-                cols = `<th class="${th}">Season</th><th class="${th}">Team</th><th class="${th}">School</th>${pointsTh}${titlesTh}${recordTh}${winRateTh}`;
+                cols = `${seasonTh}<th class="${th}">Team</th><th class="${th}">School</th>${pointsTh}${titlesTh}${recordTh}${winRateTh}`;
             } else if (effectiveMode === 'partnerships') {
                 cols = `<th class="${th}">Team</th><th class="${th}">School(s)</th>${pointsTh}${titlesTh}${recordTh}${winRateTh}`;
             } else if (effectiveMode === 'debaters') {
@@ -763,9 +775,9 @@
             } else if (effectiveMode === 'schoolsAllTime') {
                 cols = `<th class="${th}">School</th>${pointsTh}${titlesTh}${recordTh}${winRateTh}`;
             } else if (effectiveMode === 'schoolsBySeason') {
-                cols = `<th class="${th}">Season</th><th class="${th}">School</th>${pointsTh}${titlesTh}${recordTh}${winRateTh}`;
+                cols = `${seasonTh}<th class="${th}">School</th>${pointsTh}${titlesTh}${recordTh}${winRateTh}`;
             } else { // tournaments
-                cols = `<th class="${th}">Season</th><th class="${th}">Tournament</th>${pointsTh}<th class="${th}">Champion(s)</th>`;
+                cols = `${seasonTh}<th class="${th}">Tournament</th>${pointsTh}<th class="${th}">Champion(s)</th>`;
             }
 
             document.getElementById('tableHeaderRow').innerHTML = rankTh + cols;
@@ -797,6 +809,7 @@
             const effectiveMode = currentViewMode === 'titles' ? currentTitlesEntity : currentViewMode;
             const isAllTime = (effectiveMode === 'partnerships' || effectiveMode === 'schoolsAllTime' || effectiveMode === 'debaters');
             const showRank = isAllTime || season !== 'All';
+            const seasonTd = row => season === 'All' ? `<td class="p-3 whitespace-nowrap text-gray-500 dark:text-gray-400">${row.Year}</td>` : '';
 
             data.forEach(row => {
                 const tr = document.createElement('tr');
@@ -804,7 +817,7 @@
 
                 const pointsValue = parseFloat(row['Points Earned']).toFixed(2);
                 const rankHtml = `<td class="p-3 font-bold text-gray-700 dark:text-gray-200" style="${showRank ? '' : 'display:none;'}">#${row.rank || '-'}</td>`;
-                const titlesHtml = `<td class="p-3 text-center text-amber-600 dark:text-amber-400 font-semibold">${row['Titles'] ? `🏆 ${row['Titles']}` : '—'}</td>`;
+                const titlesHtml = `<td class="p-3 text-center text-amber-700 dark:text-amber-400 font-semibold">${row['Titles'] ? `🏆 ${row['Titles']}` : '—'}</td>`;
                 const recordHtml = `<td class="p-3 text-gray-700 dark:text-gray-300 whitespace-nowrap">${row['Prelim Wins']}-${row['Prelim Losses']}</td>`;
                 const winRateHtml = `
                     <td class="p-3">
@@ -822,7 +835,7 @@
                     const d2 = row['Debater 2'] || '';
                     const teamDisplay = (d2 ? `${escHtml(d1)} &amp; ${escHtml(d2)}` : escHtml(d1)) + trophySpan(getSeasonTitles(row.Year, d1, d2));
                     cols = `
-                        <td class="p-3 whitespace-nowrap text-gray-500 dark:text-gray-400">${row.Year}</td>
+                        ${seasonTd(row)}
                         <td class="p-3"><span class="clickable text-blue-700" onclick="openModal('team', ${jsArg(row.Team)})">${teamDisplay}</span></td>
                         <td class="p-3"><span class="clickable" onclick="openModal('school', ${jsArg(row.School)})">${escHtml(row.School)}</span></td>
                         <td class="p-3 font-semibold text-gray-700 dark:text-gray-200"><span class="clickable text-purple-700" onclick="openModal('seasonPoints', ${jsArg(row.Team)}, ${jsArg(row.Year)})">${pointsValue}</span></td>
@@ -862,7 +875,7 @@
                     `;
                 } else if (effectiveMode === 'schoolsBySeason') {
                     cols = `
-                        <td class="p-3 whitespace-nowrap text-gray-500 dark:text-gray-400">${row.Year}</td>
+                        ${seasonTd(row)}
                         <td class="p-3"><span class="clickable" onclick="openModal('school', ${jsArg(row.School)})">${escHtml(row.School)}</span></td>
                         <td class="p-3 font-semibold text-gray-700 dark:text-gray-200"><span class="clickable text-purple-700" onclick="openModal('schoolSeason', ${jsArg(row.School)}, ${jsArg(row.Year)})">${pointsValue}</span></td>
                         ${titlesHtml}
@@ -878,7 +891,7 @@
                         }).join(', ') + (champions.length > 1 ? ' <span class="text-xs text-gray-500 dark:text-gray-400">(closed out, co-champions)</span>' : '')
                         : '<span class="text-gray-400 dark:text-gray-500">—</span>';
                     cols = `
-                        <td class="p-3 whitespace-nowrap text-gray-500 dark:text-gray-400">${row.Year}</td>
+                        ${seasonTd(row)}
                         <td class="p-3"><span class="clickable text-blue-700" onclick="openModal('tournament', ${jsArg(row.Tournament)}, ${jsArg(row.Year)})">${escHtml(row.Tournament)}</span></td>
                         <td class="p-3 font-semibold text-gray-700 dark:text-gray-200">${row.teams.length}</td>
                         <td class="p-3">${championHtml}</td>
@@ -1201,14 +1214,16 @@
         }
 
         let lastModalArgs = null;
-        function openModal(type, value, year = null) {
+        // opts.fromHistory: opened to match the URL (page load, Back/Forward), so no new history entry
+        function openModal(type, value, year = null, opts = {}) {
             if(!value) return;
             lastModalArgs = [type, value, year];
+            if (!opts.fromHistory) pushProfileState(type, value, year);
             
             let filteredLogs = [];
             let title = "";
             let sub = "";
-            let pointsLabel = "Total Points";
+            let pointsLabel = "Total points";
 
             if (type === 'school') {
                 filteredLogs = tournamentLogs.filter(log => canonicalSchool(log.School) === canonicalSchool(value));
@@ -1246,7 +1261,7 @@
                     // since the rows below will mix schools together.
                     const schools = [...new Set(filteredLogs.map(l => canonicalSchool(l.School)))];
                     if (schools.length > 1) {
-                        sub += ` <span class="text-gray-400 font-normal">(combined across ${schools.map(escHtml).join(', ')})</span>`;
+                        sub += ` <span class="text-gray-500 dark:text-gray-400 font-normal">(combined across ${schools.map(escHtml).join(', ')})</span>`;
                     }
                     sub += titleBannerHtml(getPairTitles(d1, d2));
                 }
@@ -1263,7 +1278,7 @@
                     sub = links.join(' & ') + ` — Top 4 tournaments are highlighted in yellow.`;
                     sub += titleBannerHtml(getSeasonTitles(year, d1, d2));
                 }
-                pointsLabel = "Top 4 Points";
+                pointsLabel = "Top 4 points";
             } else if (type === 'schoolSeason') {
                 filteredLogs = tournamentLogs.filter(log => canonicalSchool(log.School) === canonicalSchool(value) && log.Year === year);
                 title = value;
@@ -1377,8 +1392,63 @@
         }
 
         function closeModal() {
+            // A profile opened from this page has its own history entry: going back closes it (popstate does the rest).
+            if (history.state && history.state.profile) { history.back(); return; }
             hideDialog('detailsModal');
+            syncURL();
         }
+
+        // ---- Shareable URLs: ?view=&season=&q=&titles= for the table, &p=&v=&y= for an open profile ----
+        const URL_KEYS = ['view', 'season', 'q', 'titles', 'p', 'v', 'y'];
+        function stateURL(profile) {
+            const q = new URLSearchParams();
+            const view = document.getElementById('viewMode').value;
+            const season = document.getElementById('seasonFilter').value;
+            const search = document.getElementById('searchInput').value.trim();
+            if (view !== 'teams') q.set('view', view);
+            if (view === 'titles') q.set('titles', document.getElementById('titlesEntityFilter').value);
+            if (season && season !== (allSeasons[0] || 'All') && !document.getElementById('seasonFilter').disabled) q.set('season', season);
+            if (search) q.set('q', search);
+            if (profile) { q.set('p', profile[0]); q.set('v', profile[1]); if (profile[2]) q.set('y', profile[2]); }
+            const str = q.toString();
+            return location.pathname + (str ? '?' + str : '') + location.hash;
+        }
+        function openProfileFromURL() {
+            const q = new URLSearchParams(location.search);
+            return q.get('p') && q.get('v') ? [q.get('p'), q.get('v'), q.get('y') || null] : null;
+        }
+        // Filters replace the current entry (no Back step per keystroke); the open profile is kept.
+        function syncURL() {
+            const open = document.getElementById('detailsModal').classList.contains('active') && lastModalArgs;
+            const url = stateURL(open ? lastModalArgs : null);
+            if (url !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', url);
+        }
+        function pushProfileState(type, value, year) {
+            history.pushState({ profile: true }, '', stateURL([type, value, year]));
+        }
+        // q: the query string as the page was opened (read before startup rewrites the URL)
+        function applyURLState(q) {
+            const view = q.get('view');
+            if (view && [...document.getElementById('viewMode').options].some(o => o.value === view)) {
+                document.getElementById('viewMode').value = view;
+                if (q.get('titles')) document.getElementById('titlesEntityFilter').value = q.get('titles');
+                currentTitlesEntity = document.getElementById('titlesEntityFilter').value;
+                onViewModeChange();
+            }
+            const season = q.get('season');
+            if (season && [...document.getElementById('seasonFilter').options].some(o => o.value === season)) {
+                document.getElementById('seasonFilter').value = season;
+                onSeasonChange();
+            }
+            if (q.get('q')) { document.getElementById('searchInput').value = q.get('q'); filterData(); }
+            if (q.get('p') && q.get('v')) { openModal(q.get('p'), q.get('v'), q.get('y') || null, { fromHistory: true }); syncURL(); }
+            else syncURL();
+        }
+        window.addEventListener('popstate', () => {
+            const prof = openProfileFromURL();
+            if (prof) openModal(prof[0], prof[1], prof[2], { fromHistory: true });
+            else hideDialog('detailsModal');
+        });
 
         // ---- Accessibility helpers -------------------------------------
         // Dialogs: remember what had focus, move focus into the dialog,
@@ -1412,7 +1482,7 @@
             const modal = activeDialog();
             if (modal && e.key === 'Escape') {
                 e.preventDefault();
-                hideDialog(modal.id);
+                if (modal.id === 'detailsModal') closeModal(); else hideDialog(modal.id);
                 return;
             }
             if (modal && e.key === 'Tab') {
@@ -1432,7 +1502,7 @@
         });
         ['detailsModal', 'calcModal'].forEach(id => {
             document.getElementById(id).addEventListener('click', (e) => {
-                if (e.target.id === id) hideDialog(id);
+                if (e.target.id === id) { if (id === 'detailsModal') closeModal(); else hideDialog(id); }
             });
         });
         // Clickable names are <span onclick>; give them button semantics and
@@ -1445,9 +1515,14 @@
             });
         }
 
+        const THEME_ICON_MOON = '<svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        const THEME_ICON_SUN = '<svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
         function updateThemeIcon() {
             const btn = document.getElementById('themeToggle');
-            if (btn) btn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+            if (!btn) return;
+            const dark = document.documentElement.classList.contains('dark');
+            btn.innerHTML = dark ? THEME_ICON_SUN : THEME_ICON_MOON;
+            btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
         }
 
         function toggleTheme() {
@@ -1535,12 +1610,14 @@
             document.getElementById(id).addEventListener('change', updateCalculator);
         });
 
+        const openedWith = new URLSearchParams(location.search);
         initializeData();
         populateSeasonDropdown();
         document.getElementById('seasonFilter').value = allSeasons[0] || 'All';
         updateThemeIcon();
         renderDataThrough();
         onSeasonChange();
+        applyURLState(openedWith);
     </script>
 </body>
 </html>

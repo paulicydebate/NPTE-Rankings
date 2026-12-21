@@ -36,7 +36,7 @@ function renderH2H(){
   for(const [r,s] of rows){const o=opp(r,s),m=me(r,s);const side=r[8]?(s==='a'?r[8]:(r[8]==='Aff'?'Neg':'Aff')):'—';
    const res=r[9]?(r[9]===s?'W':'L'):'?';const counted=COUNT[r[12]];
    h+=`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td>${mode==='d'?`<td>${esc(m[0].join(' & '))}<div class="muted">${esc(m[1])}</div></td>`:''}
-   <td><span class="clickable" data-p="${esc(o[2])}">${esc(o[0].join(' & ')||o[2])}</span><div class="muted">${esc(o[1])}</div></td><td>${side}</td>
+   <td><button type="button" class="linkbtn" data-p="${esc(o[2])}">${esc(o[0].join(' & ')||o[2])}</button><div class="muted">${esc(o[1])}</div></td><td>${side}</td>
    <td class="${counted?res:''}">${res}${counted?'':' <span class="tag">not a debate</span>'}</td><td>${esc(r[10])}</td><td>${esc(r[11])}</td>
    <td><span class="tag" title="${esc(r[13])}">${r[12]}</span></td></tr>`}
   h+='</tbody></table></div>'}
@@ -51,5 +51,5 @@ if(q.get('mode'))$('mode').value=q.get('mode')==='p'?'p':'d';
 fillDL();
 if(q.get('a'))$('qa').value=q.get('a');if(q.get('b'))$('qb').value=q.get('b');if(q.has('s'))$('hs').value=q.get('s');
 renderH2H();
-}).catch(e=>{document.getElementById('h2hOut').textContent='Could not load data/h2h.json ('+e.message+').'});
+}).catch(e=>{const o=document.getElementById('h2hOut');o.innerHTML='<p>Couldn\'t load the head-to-head records. Check your connection and try again.</p><button class="btn" type="button">Reload</button>';o.querySelector('button').onclick=()=>location.reload();document.getElementById('sub').textContent='Records unavailable'});
 })();

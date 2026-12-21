@@ -10,14 +10,14 @@
 <body data-page="h2h">
 <div class="wrap">
 <header><div><h1>NPTE Rankings · Head-to-Head</h1><div class="sub" id="sub">Loading…</div></div>
-<nav class="site"><a class="btn" href="index.html">🏆 Rankings</a><a class="btn on" href="h2h.html">Head-to-Head</a><button class="btn" id="dark" type="button" aria-label="Toggle dark mode">🌙</button></nav></header>
+<nav class="site"><a class="btn" href="index.html">Rankings</a><a class="btn on" href="h2h.html">Head-to-Head</a><button class="btn" id="dark" type="button" aria-label="Toggle dark mode"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button></nav></header>
 <div id="paneH">
 <div class="card"><div class="row">
-<div><label>Search by</label><select id="mode"><option value="d">Debater</option><option value="p">Partnership</option></select></div>
-<div><label>Competitor A</label><input class="name" id="qa" list="dl" placeholder="Type a name…"></div>
-<div><label>Competitor B (optional, leave blank for all of A's debates)</label><input class="name" id="qb" list="dl" placeholder="Type a name…"></div>
-<div><label>Season</label><select id="hs"></select></div>
-<button class="btn" id="swap">⇄</button>
+<div><label for="mode">Search by</label><select id="mode"><option value="d">Debater</option><option value="p">Partnership</option></select></div>
+<div class="fname"><label for="qa">Competitor A</label><input class="name" id="qa" list="dl" placeholder="Type a name…"></div>
+<div class="fname"><label for="qb">Competitor B (optional, leave blank for all of A's debates)</label><input class="name" id="qb" list="dl" placeholder="Type a name…"></div>
+<div><label for="hs">Season</label><select id="hs"></select></div>
+<button class="btn" id="swap" type="button" aria-label="Swap competitors A and B">⇄</button>
 </div><datalist id="dl"></datalist></div>
 <div class="card" id="h2hOut"><span class="muted">Pick a debater or partnership. Names follow the rankings site's canonical spelling.</span></div>
 </div>

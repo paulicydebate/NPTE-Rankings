@@ -107,6 +107,8 @@ def main():
     out = {'v': 1, 'built': datetime.date.today().isoformat(), 'fields': FIELDS, 'rows': rows,
            'seasons': dict(sorted(seasons.items())), 'season_fields': ['prelim_aff_w', 'prelim_neg_w', 'elim_aff_w', 'elim_neg_w'],
            'h2h_names': dict(sorted(h2h_names.items())),
+           # tournament -> end date from the calendar, for the rankings page's "Data through" line
+           'dates': {r['tournament']: r['end_date'] for r in csv.DictReader(open(os.path.join(HERE, 'inputs', 'tournament_calendar.csv'))) if r.get('end_date')},
            'notes': dict(notes),
            'unmatched_by_tournament': dict(unmatched.most_common())}
     dst = os.path.join(REPO, 'data', 'sides.json')

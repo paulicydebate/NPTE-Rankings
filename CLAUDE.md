@@ -133,6 +133,15 @@ anything from an untrusted download.
 
 ## Site conventions
 
+- **Shareable URLs:** the rankings page keeps its view, season, search and
+  open profile in the query string (`?view=&season=&q=&titles=&p=&v=&y=`,
+  `stateURL`/`syncURL`/`applyURLState`). Filters use `replaceState`;
+  opening a profile uses `pushState`, so Back closes it. Close profiles
+  with `closeModal()`, not `hideDialog('detailsModal')`, or the history
+  entry is left behind.
+- **Design review records** from the unslop-anything skill live in
+  `.unslop-anything/visits/` (newest first by timestamp).
+
 - `SCHOOL_ALIASES`/`NAME_ALIASES` (top of the main `<script>` block)
   canonicalize raw spelling variants at render time — never edit raw
   `tournamentLogs` rows to "fix" a name, always add/extend an alias.

@@ -9,6 +9,7 @@
 .stat b{display:block;font-size:1.25rem;font-weight:800}.stat>span{font-size:.75rem;color:var(--muted);font-weight:600}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 th .arr{color:var(--link)}
+th[data-k]{cursor:pointer}  /* sortable headers here; h2h.css no longer makes every th look clickable */
 .pos{color:var(--win);font-weight:700}.neg{color:var(--loss);font-weight:700}
 h2{font-size:1.25rem;margin:0 0 4px;font-weight:800}h3{font-size:1rem;margin:18px 0 8px;font-weight:700}
 .bars{display:grid;grid-template-columns:90px 1fr 90px;gap:4px 10px;align-items:center;font-size:.85rem;max-width:560px}
