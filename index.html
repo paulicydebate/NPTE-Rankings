@@ -723,18 +723,9 @@
             const isAllTime = (currentViewMode === 'partnerships' || currentViewMode === 'schoolsAllTime' || currentViewMode === 'debaters' || currentViewMode === 'titles');
             document.getElementById('seasonFilter').disabled = isAllTime;
             document.getElementById('titlesEntityFilter').classList.toggle('hidden', currentViewMode !== 'titles');
-            // Tournaments mode has no "Win Rate"/"Titles" column - fall back
-            // to sorting by size instead of leaving a stale sort active.
-            if (currentViewMode === 'tournaments' && (currentSortColumn === 'winrate' || currentSortColumn === 'titles')) {
-                currentSortColumn = 'points';
-                currentSortDirection = 'desc';
-            }
-            // The whole point of this view is ranking by Titles, so default
-            // straight to that instead of whatever sort was active before.
-            if (currentViewMode === 'titles') {
-                currentSortColumn = 'titles';
-                currentSortDirection = 'desc';
-            }
+            // Start each view in rank order. For tournaments, points holds field size.
+            currentSortColumn = currentViewMode === 'titles' ? 'titles' : 'points';
+            currentSortDirection = 'desc';
             renderTableHeader();
             filterData();
             renderCircuitSideSplit();
