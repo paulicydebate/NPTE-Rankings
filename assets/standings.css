@@ -91,3 +91,28 @@ body[data-page=h2h] header h1 {font:32px Georgia}
   .tabs a {grid-column:span 2}
   .mast {background-image:none}
 }
+
+/* Keep form surfaces and focus indicators consistent with the active palette,
+   including when Tailwind injects its dark utilities after this stylesheet. */
+:root.dark {color-scheme:dark}
+.rankings .filters :is(input,select),
+.rankings #calcModal input[type=number],
+body[data-page=h2h] :is(input,select) {
+  background-color:var(--card);
+  border-color:var(--border);
+  color:var(--text);
+}
+body input::placeholder, .rankings .filters input::placeholder {color:var(--muted);opacity:1}
+body :is(input,select) {accent-color:#228168;caret-color:var(--link)}
+body select option {background:var(--card);color:var(--text)}
+body :is(input,select):focus, .rankings .filters :is(input,select):focus,
+.rankings #calcModal input:focus, .rankings .hero #seasonFilter:focus {
+  --tw-ring-color:var(--link);
+  outline:2px solid var(--link);
+  outline-offset:2px;
+  border-color:var(--link);
+}
+.rankings .hero #seasonFilter:focus {outline-color:#8de4be;border-color:#8de4be}
+body[data-page=h2h] .btn.on {background:#096146;border-color:#228168}
+.rankings .mast .utilities button {background:#073933;color:white;border-color:#ffffff70}
+.rankings .mast .utilities button:hover {background:#10493e}
